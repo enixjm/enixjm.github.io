@@ -1,0 +1,22 @@
+---
+import type { Project } from '../data/portfolio';
+import ProjectVisual from './ProjectVisual.astro';
+interface Props { project: Project; lead?: boolean; }
+const { project, lead = false } = Astro.props;
+---
+<article class:list={['featured-project', { 'featured-lead': lead }]} id={project.slug}>
+  <div class="featured-media">
+    <a class="featured-image" href={`/projects/${project.slug}/`} aria-label={`${project.shortTitle || project.title} 상세 보기`}>
+      {project.thumbnail ? (
+        <img class="project-thumbnail" src={project.thumbnail.src} alt={project.thumbnail.alt} width={project.thumbnail.width} height={project.thumbnail.height} loading="lazy" decoding="async" />
+      ) : project.visual && <ProjectVisual visual={project.visual} />}
+    </a>
+    {lead && <p class="visual-source">논문 표 1 · 500개 문제, 조건별 3회 평균</p>}
+  </div>
+  <div class="featured-copy">
+    <p class="featured-context">{project.context}</p>
+    <h3><a href={`/projects/${project.slug}/`}>{project.shortTitle || project.title}</a></h3>
+    <p class="description">{project.description}</p>
+    <div class="featured-links"><a href={`/projects/${project.slug}/`}>연구 읽기</a>{project.draft && <span class="draft-label">예시 초안</span>}</div>
+  </div>
+</article>

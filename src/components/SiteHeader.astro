@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import { profile } from '../data/portfolio';
+
+interface Props {
+  active?: 'home' | 'projects';
+  compact?: boolean;
+}
+
+const { active = 'home', compact = false } = Astro.props;
+---
+
+<header class:list={['site-header', { 'site-header-compact': compact }]} id="top">
+  <div class="header-top">
+    <div>
+      <a class="name" href="/">{profile.name}</a>
+      <p class="field">{profile.field}</p>
+    </div>
+    <nav class="page-nav" aria-label="페이지">
+      <a href={active === 'home' ? '#research' : '/'}>연구·프로젝트</a>
+      <a href={active === 'home' ? '#about' : '/#about'}>소개</a>
+      <a class="resume-link" href={profile.resume} target="_blank" rel="noopener noreferrer" aria-label="이력서 PDF (새 탭)"><Icon name="document" />이력서 <span class="file-type">PDF</span></a>
+    </nav>
+  </div>
+  {!compact && <p class="introduction">{profile.introduction}</p>}
+  <nav class="contact-links" aria-label="연락처">
+    <a href={profile.github}>
+      <Icon name="github" />
+      <span>{profile.github.replace(/^https?:\/\//, '')}</span>
+    </a>
+    {profile.email && (
+      <div class="email-contact">
+        <Icon name="mail" />
+        <span class="email-address">{profile.email}</span>
+        <button class="copy-email" type="button" data-email={profile.email} aria-label="이메일 주소 복사">복사</button>
+        <span class="copy-status sr-only" role="status"></span>
+      </div>
+    )}
+  </nav>
+</header>
+
+<script>
+  const copyButton = document.querySelector<HTMLButtonElement>('.copy-email');
+  const copyStatus = document.querySelector<HTMLElement>('.copy-status');
+
+  copyButton?.addEventListener('click', async () => {
+    const email = copyButton.dataset.email;
+    if (!email || !copyStatus) return;
+
+    copyButton.disabled = true;
+    copyButton.textContent = '복사';
+    copyStatus.textContent = '';
+    copyStatus.classList.add('sr-only');
+    try {
+      await navigator.clipboard.writeText(email);
+      copyButton.textContent = '복사됨';
+      copyStatus.textContent = '이메일 주소를 복사했습니다.';
+    } catch {
+      copyStatus.textContent = '주소를 선택해 복사해주세요.';
+      copyStatus.classList.remove('sr-only');
+    } finally {
+      copyButton.disabled = false;
+    }
+  });
+</script>

@@ -1,0 +1,29 @@
+---
+import type { Project } from '../data/portfolio';
+interface Props { visual: NonNullable<Project['visual']>; }
+const { visual } = Astro.props;
+const labels = {
+  leakage: '두려움 조건의 정답 누설률. Qwen2.5는 개입 전 65.57%에서 개입 후 57.53%, SocraticLM은 57.37%에서 52.90%, TutorRL은 18.50%에서 14.17%로 감소했습니다. 논문 표 1의 수치.',
+};
+const models = [
+  { name: 'Qwen2.5', before: 65.57, after: 57.53 },
+  { name: 'SocraticLM', before: 57.37, after: 52.90 },
+  { name: 'TutorRL', before: 18.50, after: 14.17 },
+];
+---
+<div class:list={['project-visual', `visual-${visual}`]}>
+  <svg viewBox="0 0 520 300" role="img" aria-label={labels[visual]} xmlns="http://www.w3.org/2000/svg">
+        <text x="24" y="35" class="visual-heading">두려움 조건 · 정답 누설률 (%)</text>
+        {models.map((model, i) => (
+          <g transform={`translate(0 ${i * 65})`}>
+            <text x="24" y="91" class="visual-label">{model.name}</text>
+            <rect x="151" y="66" width={model.before * 4} height="13" fill="#c5d2dd" />
+            <rect x="151" y="87" width={model.after * 4} height="13" fill="#537593" />
+            <text x={model.before * 4 + 160} y="78" class="visual-value">{model.before.toFixed(2)}</text>
+            <text x={model.after * 4 + 160} y="99" class="visual-value visual-value-after">{model.after.toFixed(2)}</text>
+          </g>
+        ))}
+        <rect x="151" y="262" width="12" height="12" fill="#c5d2dd" /><text x="171" y="273" class="visual-legend">개입 전</text>
+        <rect x="253" y="262" width="12" height="12" fill="#537593" /><text x="273" y="273" class="visual-legend">개입 후</text>
+  </svg>
+</div>

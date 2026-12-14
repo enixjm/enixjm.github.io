@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import { profile, projects } from '../../data/portfolio';
+---
+
+<Layout title={`전체 연구·프로젝트 — ${profile.name}`}>
+  <div class="page portfolio-page">
+    <SiteHeader active="projects" compact />
+
+    <main class="project-index" id="main">
+      <h1>연구·프로젝트</h1>
+      <ul class="project-list">
+        {projects.map((project) => (
+          <li id={project.slug}>
+            <a class="project" href={`/projects/${project.slug}/`} aria-labelledby={`title-${project.slug}`} aria-describedby={`status-${project.slug}`}>
+              <h2 id={`title-${project.slug}`}>{project.shortTitle || project.title}</h2>
+              {project.shortTitle && project.shortTitle !== project.title && <p class="original-title">{project.title}</p>}
+              <div class="project-meta">
+                <p class="context">{project.context}</p>
+                <span class:list={['project-status', { 'draft-label': project.draft }]} id={`status-${project.slug}`}>
+                  {project.draft ? '예시 초안' : '연구 읽기'}
+                </span>
+              </div>
+              {project.description && <p class="description">{project.description}</p>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </main>
+  </div>
+</Layout>

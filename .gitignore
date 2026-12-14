@@ -1,8 +1,9 @@
-_site
-.sass-cache
-.jekyll-cache
-.jekyll-metadata
-vendor
-
-### macOS ###
+node_modules/
+dist/
+.astro/
+.pnpm-store/
 .DS_Store
+.env
+.env.*
+!.env.example
+*.log

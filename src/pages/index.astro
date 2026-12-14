@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import FeaturedProject from '../components/FeaturedProject.astro';
+import { profile, projects } from '../data/portfolio';
+const featured = projects.filter((project) => project.featured).sort((a, b) => a.featured! - b.featured!);
+const otherProjects = projects.filter((project) => !project.featured);
+---
+<Layout title={`${profile.name} — AI · NLP 연구와 프로젝트`} description={profile.introduction}>
+  <div class="page home-page">
+    <SiteHeader />
+    <main id="main">
+      <h1 class="sr-only">최연석의 연구와 프로젝트</h1>
+      <section class="selected-work" id="research" aria-labelledby="selected-title">
+        <div class="section-heading"><h2 id="selected-title">대표 연구</h2><a href="/projects/">전체 목록</a></div>
+        <div class="featured-grid">{featured.map((project, index) => <FeaturedProject project={project} lead={index === 0} />)}</div>
+      </section>
+      <section class="other-work" aria-labelledby="other-title">
+        <div class="section-heading"><h2 id="other-title">다른 연구·프로젝트</h2></div>
+        <ul class="compact-project-list">
+          {otherProjects.map((project) => (
+            <li><a href={`/projects/${project.slug}/`}><div><h3>{project.shortTitle || project.title}</h3><p>{project.context}</p></div>{project.draft && <span class="draft-label">예시 초안</span>}</a></li>
+          ))}
+        </ul>
+      </section>
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <div class="section-heading"><h2 id="about-title">소개</h2><a href={profile.resume} target="_blank" rel="noopener noreferrer">이력서 PDF</a></div>
+        <div class="about-grid">
+          <div>
+            <p class="about-intro">언어 모델의 학습과 평가,<br />그리고 근거를 찾는 에이전트를 연구합니다.</p>
+            <dl class="background-list">
+              <div><dt>2025–현재</dt><dd>건국대학교 인공지능학과 석사과정<span>Natural Language Processing Lab</span></dd></div>
+              <div><dt>2021</dt><dd>SW 마에스트로<span>ML 모델 개발 · 모바일 추론 · 백엔드</span></dd></div>
+            </dl>
+          </div>
+          <div class="selected-awards"><h3>주요 수상</h3><ul>
+            <li><span>2026</span><p>HCLT 최우수논문상</p></li>
+            <li><span>2025</span><p>국립국어원 AI 말평 경진대회 대상<small>문화체육관광부 장관상 · 팀 KUNLP</small></p></li>
+            <li><span>2025</span><p>KCC 우수논문상</p></li>
+          </ul></div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><span>{profile.name}</span><a href="#top">맨 위로</a></footer>
+  </div>
+</Layout>

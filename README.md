@@ -1,207 +1,80 @@
-<div align="center">
-  <br>
+# enixjm · 프로젝트
 
-  <a href="https://github.com/jeffreytse/jekyll-theme-yat">
-    <img alt="jekyll-theme-yat →~ jekyll" src="https://user-images.githubusercontent.com/9413601/106478481-346fdf00-64e4-11eb-9385-1ab5329c3234.png" width="600">
-  </a>
+Astro와 TypeScript로 만든 정적 포트폴리오입니다. `https://enixjm.github.io`에 배포하도록 구성했습니다.
 
-  <h1>JEKYLL YAT THEME</h1>
+## 로컬 실행
 
-</div>
+Node.js 24와 pnpm 11.25.0을 사용합니다.
 
-<h4 align="center">
-  <a href="https://jekyllrb.com/" target="_blank"><code>Jekyll</code></a> theme for elegant writers.
-</h4>
-
-<p align="center">
-  <a href="https://jeffreytse.github.io/jekyll-theme-yat">
-    <img src="https://github.com/jeffreytse/jekyll-theme-yat/workflows/Github%20Pages/badge.svg"
-      alt="Github Pages" />
-  </a>
-
-  <a href="https://badge.fury.io/rb/jekyll-theme-yat">
-    <img src="https://badge.fury.io/rb/jekyll-theme-yat.svg"
-      alt="Gem Version" />
-  </a>
-
-  <a href="https://opensource.org/licenses/MIT">
-    <img src="https://img.shields.io/badge/License-MIT-brightgreen.svg"
-      alt="License: MIT" />
-  </a>
-
-  <a href="https://liberapay.com/jeffreytse">
-    <img src="https://img.shields.io/liberapay/goal/jeffreytse.svg?logo=liberapay"
-      alt="Donate (Liberapay)" />
-  </a>
-
-  <a href="https://patreon.com/jeffreytse">
-    <img src="https://img.shields.io/badge/support-patreon-F96854.svg?style=flat-square"
-      alt="Donate (Patreon)" />
-  </a>
-
-  <a href="https://ko-fi.com/jeffreytse">
-  <img height="20" src="https://www.ko-fi.com/img/githubbutton_sm.svg"
-  alt="Donate (Ko-fi)" />
-  </a>
-</p>
-
-<div align="center">
-  <sub>Built with ❤︎ by
-  <a href="https://jeffreytse.net">jeffreytse</a> and
-  <a href="https://github.com/jeffreytse/jekyll-theme-yat/graphs/contributors">contributors </a>
-  </sub>
-</div>
-
-<br>
-
-Hey, nice to meet you, you found this [Jekyll][jekyll] theme. Here the
-_YAT (Yet Another Theme)_ is a modern responsive theme. It's quite
-clear, clean and neat for writers and posts. **If you are an elegant
-writer and focus on content, don't miss it.**
-
-<p align="center">
-Like this elegant theme? You can give it a star or sponsor me!<br>
-I will respect your crucial support and say THANK YOU!
-</p>
-
-<p align="center">
-
-  <img src="https://user-images.githubusercontent.com/9413601/91842897-6a840b00-ec87-11ea-95ca-52abcc1ac063.png" alt="demo-screenshot" width="100%"/>
-
-</p>
-
-<h4 align="center">BANNER</h4>
-
-<p align="center">
-
-  <img src="https://user-images.githubusercontent.com/9413601/123897812-ae729a00-d996-11eb-96b8-b76ba926f555.gif" alt="demo-screenshot" width="100%"/>
-
-</p>
-
-## Features
-
-- Support beautiful **Night Mode**.
-- Modern responsive web design.
-- Full layouts `home`, `post`, `tags`, `archive` and `about`.
-- Uses font awesome 5 for icons.
-- Beautiful page banner with image and video.
-- Beautiful Syntax Highlight using [highlight.js][highlight-js].
-- Beautiful image gallery previewer using [PhotoSwipe 5][photoswipe-5].
-- RSS support using [Jekyll Feed][jekyll-feed] gem.
-- Optimized for search engines using [Jekyll Seo Tag][jekyll-seo-tag] gem.
-- Sitemap support using [Jekyll Sitemap][jekyll-sitemap] gem.
-- Complex and flexible table support using [Jekyll Spaceship][jekyll-spaceship] gem.
-- MathJAX and LaTeX optional support using [Jekyll Spaceship][jekyll-spaceship] gem.
-- Media (Youtube, Spotify, etc.) support using [Jekyll Spaceship][jekyll-spaceship] gem.
-- Diagram (PlantUML, Mermaid) support using [Jekyll Spaceship][jekyll-spaceship] gem.
-- Google Translation support.
-- New post tag support.
-- Pin post tag support.
-
-Also, visit the [Live Demo][yat-live-demo] site for the theme.
-
-## Installation
-
-There are three ways to install:
-
-- As a [gem-based theme](https://jekyllrb.com/docs/themes/#understanding-gem-based-themes).
-- As a [remote theme](https://blog.github.com/2017-11-29-use-any-theme-with-github-pages/) (GitHub Pages compatible).
-- Forking/directly copying all of the theme files into your project.
-
-### Gem-based Theme Method
-
-Add this line to your Jekyll site's `Gemfile`:
-
-```ruby
-gem "jekyll-theme-yat"
+```sh
+pnpm install
+pnpm dev
 ```
 
-And add this line to your Jekyll site's `_config.yml`:
+터미널에 표시되는 로컬 주소를 열면 됩니다. 기본 주소는 `http://localhost:4321`입니다.
 
-```yaml
-theme: jekyll-theme-yat
+```sh
+pnpm check    # Astro / TypeScript 검사
+pnpm build    # dist/에 정적 사이트 생성
+pnpm preview  # 빌드 결과 확인
 ```
 
-And then execute:
+## 내 정보로 수정하기
 
-```bash
-$ bundle
+첫 화면은 짧은 소개, 대표 연구 3개, 나머지 프로젝트, 학력·경력 및 주요 수상 요약으로 구성했습니다. 이력서 전문은 상단의 PDF 링크로 열 수 있습니다.
+
+- `src/data/portfolio.ts`: 프로필, 원본 프로젝트 제목·발표 정보, LLM 튜터 연구의 검증된 본문.
+- `src/data/document-vqa.ts`: H2DG의 HCLT 2026 논문 기반 설명, 그림, 실험 결과와 코드·논문 링크.
+- `src/data/korean-culture-qa.ts`: AI 말평 대회의 기술서·최종 발표 기반 설명, 원본 성능 그래프, 리더보드 결과와 모델 링크.
+- `src/data/ranger.ts`: RANGER 논문 기반 학습·시스템 설명, 원본 구조도와 성능·비용 비교.
+- `src/data/project-notes.ts`: 나머지 5개 프로젝트의 **예시 초안**. 자료로 확인되지 않은 설명이 포함됩니다.
+- `src/data/resume.ts`: 원본 이력서에서 정리한 전체 정보의 보관용 데이터.
+- `src/pages/index.astro`: 대표 연구와 소개의 배치, 간략한 경력·수상 내역.
+- `src/components/SiteHeader.astro`: 이름, 소개 문장, 연락처, 이력서 링크.
+- `src/components/FeaturedProject.astro`: 대표 연구의 그림·제목·설명 배치.
+- `src/components/ProjectVisual.astro`: 실제 논문 수치로 그린 LLM 튜터 정답 누설률 차트.
+- `src/pages/projects/index.astro`: 전체 연구·프로젝트 목록.
+- `src/pages/projects/[slug].astro`: 상세 페이지. 프로젝트마다 자유로운 목차를 사용합니다.
+- `src/styles/global.css`: 색상, 글꼴, 간격과 반응형 스타일.
+- `public/resume.pdf`: 제공한 이력서 원본. 갱신할 때 같은 이름으로 교체하세요.
+
+### 예시 초안 교정
+
+`project-notes.ts`의 각 프로젝트를 하나씩 수정합니다. `description`은 목록의 짧은 설명, `tags`는 주제·기술, `sections`는 상세 본문입니다. 담당 작업은 별도 항목으로 나누지 않고 저자 정보를 발표 정보와 함께 표시합니다. **설명, 기술과 구조도를 모두 확인한 뒤 해당 프로젝트의 `draft`를 `false`로 바꾸면 ‘예시 초안’ 표시가 사라집니다.** 현재 가상 성능 수치는 넣지 않았습니다. 논문 제목과 발표 상태는 제공된 이력서 기준이며 최신 상태로 직접 수정할 수 있습니다.
+
+`shortTitle`은 화면에서 읽기 쉬운 짧은 제목입니다. 원래 논문 제목인 `title`도 전체 목록과 상세 화면에 유지됩니다. `featured` 숫자가 있는 프로젝트가 메인에 표시되며 숫자 순서로 배치됩니다. `visual`은 코드로 그린 대표 그림의 종류입니다. H2DG와 RANGER는 제공된 논문의 원본 그림을 사용합니다. `thumbnail`은 대표 연구 목록의 그림, `cover`는 상세 첫 그림이며 `paper`에는 논문 PDF 경로를 넣습니다.
+
+상세 본문은 `sections` 배열에 주제에 맞는 제목과 순서로 작성합니다. 각 섹션의 `blocks`에는 문단(`text`), 그림(`figure`), 표(`table`)를 넣을 수 있습니다. `slug`는 공개한 주소를 유지하려면 변경하지 마세요.
+
+논문 외 자료는 `resources`에 `{ label, href }` 형식으로 추가합니다. 각 섹션의 `sources`에는 본문과 표를 뒷받침하는 출처 링크를 같은 형식으로 넣습니다. 표의 `highlightedRows`는 강조할 행의 0부터 시작하는 번호입니다.
+
+한국문화 질의응답의 방법·학습 설정은 모델 기술서 v3.0(2025.08.10), 비교 그래프는 최종 발표(2025.10.02)를 따릅니다. 선다형 비교 수치·최종 투표 규칙은 두 자료가 달라 최종 발표를 우선했습니다. 대회 조건·리더보드·수상은 국립국어원 공식 페이지를 2026.12.14 확인해 반영했습니다. 상위 5개 팀 표는 공식 순위와 점수이며, 유형별 순위는 49개 팀 대표 제출의 반올림 전 점수로 계산했습니다. 가 유형 1위는 정량 평가 결과이며, 최종 대상은 정성·발표 평가를 포함한 별도 결과입니다. 성능 그림 3개는 PPTX의 원본 이미지이며, 기술서 PDF와 함께 `public/projects/korean-culture-qa/`에 있습니다.
+
+RANGER는 제공된 `284.pdf`의 Figure 1과 표 1·2를 반영했습니다. 구조도는 PDF 3쪽의 그림 영역을 300dpi로 렌더링한 것이며, 수치를 다시 그리거나 수정하지 않았습니다. 논문과 그림은 `public/projects/ranger/`에 있습니다. 생성 토큰과 처리 토큰, F1과 EM을 구분하며, CoRAG와의 학습 조건 차이·조기 종료의 한계도 본문에 명시했습니다. 발표 상태는 기존 정보를 유지하며, 공동 1저자가 아니라는 사용자 정정을 반영해 저자 순위는 표시하지 않습니다.
+
+```ts
+{
+  id: 'evidence-retrieval',
+  title: '근거를 찾는 방법',
+  blocks: [
+    { type: 'text', text: '실제 프로젝트 내용을 작성합니다.' },
+  ],
+}
 ```
 
-Or install it yourself as:
+그림은 `public/projects/<slug>/`에 넣습니다. `figure`에는 `src`, `alt`, `caption`, `width`, `height`를 적습니다. 수치 표의 `table`에는 `caption`, `columns`, `rows`, `note`를 적습니다. LLM 튜터 연구는 제공된 논문의 Figure 1–3과 표 1을 사용했으며 첫 그림은 상세 페이지 상단에 표시됩니다. H2DG는 제공된 HCLT 2026 논문 버전을 기준으로 원제와 내용을 정리했으며, 원본 구조도·그림 2·표 1과 2의 수치를 사용합니다. 관련 파일은 `public/projects/agentic-document-vqa/`에 있습니다.
 
-```bash
-$ gem install jekyll-theme-yat
-```
+`profile.email`은 텍스트로 노출되며 복사 버튼이 함께 표시됩니다. GitHub 주소도 생략하지 않습니다. 이전 `/resume/` 주소는 `/resume.pdf`로 연결됩니다. 사이트의 기본 주소는 `/`, 전체 목록은 `/projects/`, 상세 주소는 `/projects/<slug>/`입니다.
 
-### Remote Theme Method with GitHub Pages
+## GitHub Pages 배포
 
-Remote themes are similar to Gem-based themes, but do not require `Gemfile` changes or whitelisting making them ideal for sites hosted with GitHub Pages.
+1. [저장소의 Pages 설정](https://github.com/enixjm/enixjm.github.io/settings/pages)에서 **Build and deployment → Source → GitHub Actions**를 선택합니다.
+2. 변경 사항과 `pnpm-lock.yaml`을 커밋하고 `main` 브랜치에 push합니다.
+3. 저장소의 **Actions** 탭에서 `Deploy portfolio to GitHub Pages` 실행 결과를 확인합니다.
+4. 배포 성공 후 `https://enixjm.github.io`에서 확인합니다.
 
-To install:
+Pull request에서는 검사와 빌드만 실행합니다. `main`에 push하거나 Actions에서 수동 실행하면 배포합니다.
 
-Add this line to your Jekyll site's `Gemfile`:
+`enixjm.github.io`는 사용자 사이트 저장소이므로 `astro.config.mjs`에 `base`를 추가하지 않습니다. 주소를 변경할 경우 `site`, `public/robots.txt`의 사이트맵 주소, 프로필의 GitHub 링크를 함께 수정하세요.
 
-```ruby
-gem "github-pages", group: :jekyll_plugins
-```
-
-And add this line to your Jekyll site's `_config.yml`:
-
-```yaml
-# theme: owner/name --> Don't forget to remove/comment the gem-based theme option
-remote_theme: "jeffreytse/jekyll-theme-yat"
-```
-
-And then execute:
-
-```bash
-$ bundle
-```
-
-### Forking/Cloning the project
-
-You need to update the option of github workflow file `.github/workflows/build-jekyll.yml`, especially to ensure the value of `jekyll_baseurl` is correct.
-
-### GitHub Pages without limitation
-
-GitHub Pages runs in `safe` mode and only allows [a set of whitelisted plugins/themes](https://pages.github.com/versions/). **In other words, the third-party gems will not work normally**.
-
-To use the third-party gem in GitHub Pages without limitation:
-
-Here is a GitHub Action named [jekyll-deploy-action](https://github.com/jeffreytse/jekyll-deploy-action) for Jekyll site deployment conveniently. 👍
-
-## Usage
-
-Add or update your available layouts, includes, sass and/or assets.
-
-## Development
-
-To set up your environment to develop this theme, run `bundle install`.
-
-Your theme is setup just like a normal Jekyll site! To test your theme, run `bundle exec jekyll serve` and open your browser at `http://localhost:4000`. This starts a Jekyll server using your theme. Add pages, documents, data, etc. like normal to test your theme's contents. As you make modifications to your theme and to your content, your site will regenerate and you should see the changes in the browser after a refresh, just like normal.
-
-When your theme is released, only the files in `_data`, `_layouts`, `_includes`, `_sass` and `assets` tracked with Git will be bundled.
-To add a custom directory to your theme-gem, please edit the regexp in `jekyll-theme-yat.gemspec` accordingly.
-
-## Contributing
-
-Issues and Pull Requests are greatly appreciated. If you've never contributed to an open source project before I'm more than happy to walk you through how to create a pull request.
-
-You can start by [opening an issue](https://github.com/jeffreytse/jekyll-theme-yat/issues/new) describing the problem that you're looking to resolve and we'll go from there.
-
-## License
-
-This theme is licensed under the [MIT license](https://opensource.org/licenses/mit-license.php) © JeffreyTse.
-
-<!-- External links -->
-
-[jekyll]: https://jekyllrb.com/
-[yat-git-repo]: https://github.com/jeffreytse/jekyll-theme-yat/
-[yat-live-demo]: https://jeffreytse.github.io/jekyll-theme-yat/
-[jekyll-spaceship]: https://github.com/jeffreytse/jekyll-spaceship
-[jekyll-seo-tag]: https://github.com/jekyll/jekyll-seo-tag
-[jekyll-sitemap]: https://github.com/jekyll/jekyll-sitemap
-[jekyll-feed]: https://github.com/jekyll/jekyll-feed
-[highlight-js]: https://github.com/highlightjs/highlight.js
-[photoswipe-5]: https://photoswipe.com/
+참고: [Astro 공식 GitHub Pages 배포 안내](https://docs.astro.build/en/guides/deploy/github/)

@@ -1,0 +1,95 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import ResearchFigure from '../../components/ResearchFigure.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import { profile, projects, type Project } from '../../data/portfolio';
+
+export const getStaticPaths = (() => projects.map((project) => ({
+  params: { slug: project.slug },
+  props: { project },
+}))) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const coverBlock = project.slug === 'llm-tutor-emotions'
+  ? project.sections.flatMap((section) => section.blocks).find((block) => block.type === 'figure')
+  : undefined;
+const coverFigure = project.cover || (coverBlock?.type === 'figure' ? coverBlock.figure : undefined);
+---
+
+<Layout
+  title={`${project.title} — ${profile.name}`}
+  description={project.description || `${project.title} · ${project.context}`}
+>
+  <main class="page project-detail" id="main">
+    <nav class="article-nav" aria-label="페이지"><a href="/">{profile.name}</a><a class="back-link" href={`/projects/#${project.slug}`}>전체 연구·프로젝트</a></nav>
+
+    <header class="detail-header">
+      <p class="context">{project.context}</p>
+      <h1>{project.shortTitle || project.title}</h1>
+      {project.shortTitle && project.shortTitle !== project.title && <p class="original-title">{project.title}</p>}
+      {project.description && <p class="description">{project.description}</p>}
+      {project.takeaway && <p class="takeaway">{project.takeaway}</p>}
+      {project.draft && <p class="draft-notice"><strong>예시 초안</strong> 제목·발표 정보 외의 설명과 구조도에는 확인 전 가상 내용이 포함되어 있습니다.</p>}
+      {coverFigure ? (
+        <ResearchFigure figure={coverFigure} eager />
+      ) : project.visual && (
+        <figure class="concept-figure"><ProjectVisual visual={project.visual} /><figcaption>연구 주제를 설명하기 위한 예시 구조도</figcaption></figure>
+      )}
+      {(project.tags.length > 0 || project.repository || project.paper || project.resources?.length) && (
+        <div class="detail-meta">
+          {project.tags.length > 0 && <p class="technologies">{project.tags.join(' · ')}</p>}
+          {(project.repository || project.paper || project.resources?.length) && <p class="detail-links">
+            {project.repository && <a href={project.repository}>{project.repository.replace(/^https?:\/\//, '')}</a>}
+            {project.paper && <a href={project.paper} target="_blank" rel="noopener noreferrer">논문 PDF <span class="sr-only">(새 탭)</span></a>}
+            {project.resources?.map((resource) => <a href={resource.href} target="_blank" rel="noopener noreferrer">{resource.label}<span class="sr-only"> (새 탭)</span></a>)}
+          </p>}
+        </div>
+      )}
+    </header>
+
+    {project.sections.length === 0 && <p class="empty-detail">상세 내용은 아직 작성 중입니다.</p>}
+
+    {project.sections.map((section) => (
+      <section class="detail-section" aria-labelledby={section.id}>
+        <h2 id={section.id}>{section.title}</h2>
+        {section.blocks.filter((block) => block !== coverBlock).map((block) => block.type === 'text' ? (
+          <p class="detail-text">{block.text}</p>
+        ) : block.type === 'figure' ? (
+          <ResearchFigure figure={block.figure} />
+        ) : (
+          <>
+            <div class="result-table-wrap" role="region" aria-label={block.table.caption} tabindex="0">
+              <table class:list={['result-table', { 'result-table-leaderboard': block.table.variant === 'leaderboard' }]}>
+                <caption>{block.table.caption}</caption>
+                <thead><tr>{block.table.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
+                <tbody>
+                  {block.table.rows.map((row, rowIndex) => (
+                    <tr class:list={{ 'result-row-highlight': block.table.highlightedRows?.includes(rowIndex) }}>{row.map((cell, index) => index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="result-note">{block.table.note}</p>
+          </>
+        ))}
+        {section.sources?.length && (
+          <p class="section-sources">
+            <span>출처</span>
+            {section.sources.map((source) => <a href={source.href} target="_blank" rel="noopener noreferrer">{source.label}<span class="sr-only"> (새 탭)</span></a>)}
+          </p>
+        )}
+      </section>
+    ))}
+
+    {project.sections.length > 0 && (
+      <footer class="detail-footer">
+        <a href={`/projects/#${project.slug}`}>프로젝트 목록으로</a>
+      </footer>
+    )}
+  </main>
+</Layout>
