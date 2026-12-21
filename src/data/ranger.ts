@@ -18,7 +18,7 @@ export const rangerProject: Project = {
   shortTitle: 'RANGER: 5,000개 질문으로 학습한 다단계 검색 에이전트',
   title: 'RANGER: Data-Efficient Reinforcement Learning for Multi-hop Retrieval Agents',
   context: 'EACL 2027 Industry Track 게재 승인',
-  featured: 3,
+  featured: 4,
   draft: false,
   thumbnail: framework,
   cover: framework,

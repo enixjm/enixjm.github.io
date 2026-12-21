@@ -15,7 +15,7 @@ export const documentVqaProject: Project = {
   shortTitle: 'H2DG: 긴 문서를 탐색하는 VQA 에이전트',
   title: 'Hierarchical Heterogeneous Document Graph Construction and Agentic Exploration for Long-Document Visual Question Answering',
   context: 'HCLT 2026 · 최우수논문상 · 1저자',
-  featured: 2,
+  featured: 3,
   draft: false,
   thumbnail: framework,
   cover: framework,

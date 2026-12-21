@@ -11,7 +11,8 @@ const { project, lead = false } = Astro.props;
         <img class="project-thumbnail" src={project.thumbnail.src} alt={project.thumbnail.alt} width={project.thumbnail.width} height={project.thumbnail.height} loading="lazy" decoding="async" />
       ) : project.visual && <ProjectVisual visual={project.visual} />}
     </a>
-    {lead && <p class="visual-source">논문 표 1 · 500개 문제, 조건별 3회 평균</p>}
+    {project.visual === 'leakage' && <p class="visual-source">논문 표 1 · 500개 문제, 조건별 3회 평균</p>}
+    {project.slug === 'korean-culture-qa' && <p class="visual-source">{project.thumbnail?.caption}</p>}
   </div>
   <div class="featured-copy">
     <p class="featured-context">{project.context}</p>
