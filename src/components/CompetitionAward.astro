@@ -1,0 +1,84 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div
+  class="competition-award"
+  role="img"
+  aria-label="2025 국립국어원 AI 말평 경진대회 대상, 문화체육관광부 장관상. 팀 KUNLP, 한국문화 질의응답 가 유형 리더보드 49개 팀 중 1위."
+>
+  <div class="award-panel" aria-hidden="true">
+    <p class="award-event">2025 <span>·</span> 한국문화 질의응답</p>
+    <div class="award-main">
+      <div>
+        <p class="award-title">대상</p>
+        <p class="award-name">문화체육관광부 장관상</p>
+      </div>
+      <span class="award-trophy"><Icon name="trophy" /></span>
+    </div>
+    <div class="award-standing">
+      <span>가 유형 리더보드</span>
+      <p><strong>1위</strong><span> / 49개 팀</span></p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .competition-award {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 26 / 15;
+    container-type: inline-size;
+    overflow: hidden;
+    border: 1px solid #e6e0d3;
+    background: #f6f3ec;
+    color: #383a32;
+  }
+  .award-panel {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5.8cqw 6.2cqw;
+  }
+  .award-event {
+    color: #726e61;
+    font-size: clamp(11px, 2.7cqw, 14px);
+    line-height: 1.4;
+  }
+  .award-event span { padding-inline: .5em; color: #aaa18c; }
+  .award-main { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .award-title {
+    font-size: clamp(44px, 14cqw, 72px);
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -.055em;
+  }
+  .award-name {
+    margin-top: 2cqw;
+    font-size: clamp(12px, 3.4cqw, 18px);
+    line-height: 1.5;
+    letter-spacing: -.025em;
+    color: #6d695c;
+  }
+  .award-trophy { color: #a38a55; padding-right: 1cqw; }
+  .award-trophy :global(.icon) { width: clamp(52px, 15cqw, 78px); height: auto; }
+  .award-standing {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 3cqw;
+    border-top: 1px solid #ded7c8;
+    font-size: clamp(10px, 2.6cqw, 13px);
+    line-height: 1.4;
+    color: #777263;
+  }
+  .award-standing p { white-space: nowrap; }
+  .award-standing strong {
+    font-size: clamp(14px, 3.6cqw, 19px);
+    font-weight: 600;
+    color: #514a37;
+  }
+</style>

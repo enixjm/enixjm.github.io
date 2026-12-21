@@ -32,6 +32,7 @@ pnpm preview  # 빌드 결과 확인
 - `src/pages/index.astro`: 대표 연구와 소개의 배치, 간략한 경력·수상 내역.
 - `src/components/SiteHeader.astro`: 이름, 소개 문장, 연락처, 이력서 링크.
 - `src/components/FeaturedProject.astro`: 대표 연구의 그림·제목·설명 배치.
+- `src/components/CompetitionAward.astro`: AI 말평 대상·장관상·가 유형 1위를 표시하는 메인 수상 카드. 상세 페이지의 원본 성능 그래프는 유지합니다.
 - `src/components/ProjectVisual.astro`: 실제 논문 수치로 그린 LLM 튜터 정답 누설률 차트.
 - `src/pages/projects/index.astro`: 전체 연구·프로젝트 목록.
 - `src/pages/projects/[slug].astro`: 상세 페이지. 프로젝트마다 자유로운 목차를 사용합니다.

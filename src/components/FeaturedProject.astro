@@ -1,18 +1,21 @@
 ---
 import type { Project } from '../data/portfolio';
 import ProjectVisual from './ProjectVisual.astro';
+import CompetitionAward from './CompetitionAward.astro';
 interface Props { project: Project; lead?: boolean; }
 const { project, lead = false } = Astro.props;
 ---
 <article class:list={['featured-project', { 'featured-lead': lead }]} id={project.slug}>
   <div class="featured-media">
     <a class="featured-image" href={`/projects/${project.slug}/`} aria-label={`${project.shortTitle || project.title} 상세 보기`}>
-      {project.thumbnail ? (
+      {project.slug === 'korean-culture-qa' ? (
+        <CompetitionAward />
+      ) : project.thumbnail ? (
         <img class="project-thumbnail" src={project.thumbnail.src} alt={project.thumbnail.alt} width={project.thumbnail.width} height={project.thumbnail.height} loading="lazy" decoding="async" />
       ) : project.visual && <ProjectVisual visual={project.visual} />}
     </a>
     {project.visual === 'leakage' && <p class="visual-source">논문 표 1 · 500개 문제, 조건별 3회 평균</p>}
-    {project.slug === 'korean-culture-qa' && <p class="visual-source">{project.thumbnail?.caption}</p>}
+    {project.slug === 'korean-culture-qa' && <p class="visual-source">국립국어원 공식 수상 결과 · 팀 KUNLP</p>}
   </div>
   <div class="featured-copy">
     <p class="featured-context">{project.context}</p>

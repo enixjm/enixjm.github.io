@@ -19,13 +19,6 @@ export const koreanCultureQaProject: Project = {
   title: '2025 국립국어원 AI 말평 경진대회 · 한국문화 질의응답',
   context: '2025 · 팀 KUNLP · 문화체육관광부 장관상 · KT 특별상',
   featured: 2,
-  thumbnail: {
-    src: '/projects/korean-culture-qa/multiple-choice-results.png',
-    alt: '선다형 정확도 개선: 기본 모델 78.50%, CoT 79.15%, Self-Consistency 82.08%, PoE 87.29%. 최종 발표자료의 비교 실험.',
-    caption: '최종 발표자료 · 선다형 정확도 비교 (세로축 78부터)',
-    width: 690,
-    height: 389,
-  },
   description: 'Midm 모델에 GRPO와 응답 유형별 자기 교정을 적용해 한국문화 질의응답 성능을 개선했습니다.',
   takeaway: '가 유형 49개 팀 중 정량 평가 1위를 기록하고, 최종 평가에서 대상과 KT 특별상을 수상했습니다.',
   tags: ['GRPO', 'VERL', 'Self-Consistency', 'Korean QA'],
