@@ -26,6 +26,12 @@ export const rangerProject: Project = {
   takeaway: '1,000문항 평가에서 SFT 모델 대비 F1은 4.83점 높아지고, 질문당 생성 토큰은 50.6% 줄었습니다.',
   tags: ['Multi-hop RAG', 'GRPO', 'vLLM', 'LoRA', 'BM25'],
   repository: '',
+  // 게재 후 로그인 없이 열리는 최종 공개 주소를 확인하고 아래 paper 항목을 활성화합니다.
+  // ACL Anthology 주소가 생기면 그 주소로 교체합니다. 원고 PDF를 다시 업로드하지 않습니다.
+  // paper: 'https://openreview.net/forum?id=66MYz4sZhu',
+  // 본문 출처 복구 참고(제공 원고 기준): 데이터·SFT 3쪽, GRPO 3–4쪽,
+  // 학습 시스템 4–6쪽, 전체 결과 표 1은 6쪽, 데이터셋별 결과·한계는 6–7쪽.
+  // 최종본의 쪽 번호를 확인한 뒤 각 sections.sources에 공개 링크를 연결합니다.
   sections: [
     {
       id: 'five-thousand-questions',
