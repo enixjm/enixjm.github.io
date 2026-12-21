@@ -1,7 +1,8 @@
 import type { Project, ProjectFigure } from './portfolio';
 
 // 사용자 제공 284.pdf의 Figure 1, Table 1·2 및 본문 기준.
-// 발표 상태는 기존 정보를 유지하며, 저자 순위는 사용자 정정에 따라 표시하지 않습니다.
+// 발표 상태는 사용자 확인(2026.12.21)에 따라 EACL 2027 Industry Track 게재 승인으로 반영했습니다.
+// 저자 순위는 사용자 정정에 따라 표시하지 않습니다.
 // 전체 평가 1,000문항의 평균이며, 네 데이터셋 평균을 단순 평균한 값이 아닙니다.
 // PDF의 숨겨진 그림 텍스트에는 이전 문구가 남아 있어, 렌더링된 그림과 본문을 기준으로 정리했습니다.
 const paper = '/projects/ranger/ranger.pdf';
@@ -17,7 +18,7 @@ export const rangerProject: Project = {
   slug: 'ranger',
   shortTitle: 'RANGER: 5,000개 질문으로 학습한 다단계 검색 에이전트',
   title: 'RANGER: Data-Efficient Reinforcement Learning for Multi-hop Retrieval Agents',
-  context: 'EACL 2027 Industry Track 심사 중',
+  context: 'EACL 2027 Industry Track 게재 승인',
   featured: 3,
   draft: false,
   thumbnail: framework,
