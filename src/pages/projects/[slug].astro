@@ -34,7 +34,7 @@ const coverFigure = project.cover || (coverBlock?.type === 'figure' ? coverBlock
       {project.shortTitle && project.shortTitle !== project.title && <p class="original-title">{project.title}</p>}
       {project.description && <p class="description">{project.description}</p>}
       {project.takeaway && <p class="takeaway">{project.takeaway}</p>}
-      {project.draft && <p class="draft-notice"><strong>예시 초안</strong> 제목·발표 정보 외의 설명과 구조도에는 확인 전 가상 내용이 포함되어 있습니다.</p>}
+      {project.draft && <p class="draft-notice"><strong>예시 초안</strong> 제목·발표 정보를 제외한 본문은 실제 작업을 확인하기 전에 작성한 가상의 예시입니다.</p>}
       {coverFigure ? (
         <ResearchFigure figure={coverFigure} eager />
       ) : project.visual && (

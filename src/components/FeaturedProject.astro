@@ -17,6 +17,6 @@ const { project, lead = false } = Astro.props;
     <p class="featured-context">{project.context}</p>
     <h3><a href={`/projects/${project.slug}/`}>{project.shortTitle || project.title}</a></h3>
     <p class="description">{project.description}</p>
-    <div class="featured-links"><a href={`/projects/${project.slug}/`}>연구 읽기</a>{project.draft && <span class="draft-label">예시 초안</span>}</div>
+    <div class="featured-links"><a href={`/projects/${project.slug}/`}>자세히 보기</a>{project.draft && <span class="draft-label">예시 초안</span>}</div>
   </div>
 </article>

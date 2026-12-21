@@ -19,7 +19,7 @@ import { profile, projects } from '../../data/portfolio';
               <div class="project-meta">
                 <p class="context">{project.context}</p>
                 <span class:list={['project-status', { 'draft-label': project.draft }]} id={`status-${project.slug}`}>
-                  {project.draft ? '예시 초안' : '연구 읽기'}
+                  {project.draft ? '예시 초안' : '자세히 보기'}
                 </span>
               </div>
               {project.description && <p class="description">{project.description}</p>}
