@@ -45,7 +45,7 @@ const coverFigure = project.cover || (coverBlock?.type === 'figure' ? coverBlock
           {project.tags.length > 0 && <p class="technologies">{project.tags.join(' · ')}</p>}
           {(project.repository || project.paper || project.resources?.length) && <p class="detail-links">
             {project.repository && <a href={project.repository}>{project.repository.replace(/^https?:\/\//, '')}</a>}
-            {project.paper && <a href={project.paper} target="_blank" rel="noopener noreferrer">논문 PDF <span class="sr-only">(새 탭)</span></a>}
+            {project.paper && <a href={project.paper} target="_blank" rel="noopener noreferrer">논문 보기 <span class="sr-only">(새 탭)</span></a>}
             {project.resources?.map((resource) => <a href={resource.href} target="_blank" rel="noopener noreferrer">{resource.label}<span class="sr-only"> (새 탭)</span></a>)}
           </p>}
         </div>

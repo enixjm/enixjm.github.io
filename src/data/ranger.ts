@@ -5,7 +5,6 @@ import type { Project, ProjectFigure } from './portfolio';
 // 저자 순위는 사용자 정정에 따라 표시하지 않습니다.
 // 전체 평가 1,000문항의 평균이며, 네 데이터셋 평균을 단순 평균한 값이 아닙니다.
 // PDF의 숨겨진 그림 텍스트에는 이전 문구가 남아 있어, 렌더링된 그림과 본문을 기준으로 정리했습니다.
-const paper = '/projects/ranger/ranger.pdf';
 const framework: ProjectFigure = {
   src: '/projects/ranger/framework.png',
   alt: 'RANGER 구조. 오른쪽 생성 서버가 여러 검색 체인을 만들고, 왼쪽 학습기가 정답 F1과 hop budget으로 보상을 계산해 GRPO로 학습한 뒤 LoRA 어댑터만 서버로 전달합니다.',
@@ -27,7 +26,6 @@ export const rangerProject: Project = {
   takeaway: '1,000문항 평가에서 SFT 모델 대비 F1은 4.83점 높아지고, 질문당 생성 토큰은 50.6% 줄었습니다.',
   tags: ['Multi-hop RAG', 'GRPO', 'vLLM', 'LoRA', 'BM25'],
   repository: '',
-  paper,
   sections: [
     {
       id: 'five-thousand-questions',
@@ -46,7 +44,6 @@ export const rangerProject: Project = {
           text: 'GRPO에서는 같은 5,000개 질문을 다시 사용합니다. 성공 체인이 없어 SFT에 들어가지 못한 질문도 현재 정책이 생성한 체인들의 보상 차이를 통해 학습 신호를 제공할 수 있습니다. 그룹 내 보상이 모두 같으면 해당 그룹은 업데이트에서 제외합니다.',
         },
       ],
-      sources: [{ label: '학습 데이터와 SFT 구성 · 논문 3쪽', href: `${paper}#page=3` }],
     },
     {
       id: 'retrieval-and-stopping',
@@ -65,7 +62,6 @@ export const rangerProject: Project = {
           text: '업데이트마다 8개 질문에 대해 각각 5개 체인을 샘플링하고, 같은 질문 안에서 보상을 비교합니다. 한 체인의 검색어·중간 답변·잠정 답변은 같은 advantage를 공유하며, 긴 체인이 생성 호출 수 때문에 과도하게 가중되지 않도록 체인별로 손실을 정규화합니다. 검색된 문서 자체는 손실에서 제외하고, <STOP>·<CONTINUE> 토큰은 학습에 포함했습니다.',
         },
       ],
-      sources: [{ label: '체인과 GRPO 설계 · 논문 3–4쪽', href: `${paper}#page=3` }],
     },
     {
       id: 'adapter-synchronization',
@@ -84,7 +80,6 @@ export const rangerProject: Project = {
           text: '실험에는 NVIDIA H200 141GB 두 장을 사용했습니다. 논문이 보고한 시간은 SFT 약 53분, GRPO 625회 업데이트 약 11.2시간입니다. 이 시간에는 초기 160,000개 체인을 생성하는 비용이 포함되지 않습니다.',
         },
       ],
-      sources: [{ label: '학습 시스템과 실행 환경 · 논문 4–6쪽', href: `${paper}#page=4` }],
     },
     {
       id: 'accuracy-and-cost',
@@ -119,7 +114,6 @@ export const rangerProject: Project = {
           text: 'Llama 3.1 8B 프롬프팅 모델과 F1은 비슷하지만 EM은 22.80으로 8B 모델의 25.50보다 낮습니다. CoRAG-8B의 F1 51.78과도 차이가 남습니다. CoRAG는 더 큰 모델과 약 125,000개 질문을 사용했고, 원래 학습에 사용한 dense 검색기 대신 이 실험에서는 BM25로 평가했으므로 동일 조건의 학습 방법 비교로 볼 수는 없습니다.',
         },
       ],
-      sources: [{ label: '전체 성능·비용 비교 · 논문 표 1', href: `${paper}#page=6` }],
     },
     {
       id: 'early-stopping-tradeoff',
@@ -152,7 +146,6 @@ export const rangerProject: Project = {
           text: '결과는 단일 greedy 실행이며 신뢰구간을 보고하지 않았습니다. 전체 EM의 1.10점 상승이나 작은 데이터셋의 차이를 확정적인 개선으로 해석하기는 어렵습니다. 영어 Wikipedia 기반 평가에서 얻은 결과이고, 기업 내부 문서나 다른 검색기에서의 효과는 아직 검증하지 않았습니다.',
         },
       ],
-      sources: [{ label: '데이터셋별 결과와 한계 · 논문 6–7쪽', href: `${paper}#page=6` }],
     },
   ],
 };
