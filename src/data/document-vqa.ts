@@ -23,6 +23,7 @@ export const documentVqaProject: Project = {
   takeaway: 'LongDocURL에서 평균 2.40페이지를 선택하고, 세 생성 모델 모두 ColPali top-k 검색보다 높은 전체 질의응답 점수를 기록했습니다.',
   tags: ['Agentic RAG', 'Document VQA', 'MinerU', 'BM25 · RRF'],
   repository: 'https://github.com/enixjm/H2DG',
+  paper: '/projects/agentic-document-vqa/hclt-2026.pdf',
   sections: [
     {
       id: 'document-structure',

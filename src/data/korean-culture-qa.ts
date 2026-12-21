@@ -25,6 +25,7 @@ export const koreanCultureQaProject: Project = {
   resources: [
     { label: '공식 대회·과제 안내', href: competition.overview },
     { label: '공식 리더보드 · 가 유형', href: competition.leaderboard },
+    { label: '모델 기술서 PDF', href: '/projects/korean-culture-qa/model-report.pdf' },
     { label: 'huggingface.co/GYJeong/Midm-2.0-Base-Instruct-KorQA', href: 'https://huggingface.co/GYJeong/Midm-2.0-Base-Instruct-KorQA' },
   ],
   draft: false,
@@ -88,6 +89,7 @@ export const koreanCultureQaProject: Project = {
       ],
       sources: [
         { label: '공식 과제 설명·데이터·참가 규정', href: competition.overview },
+        { label: '모델 선정 실험 · 기술서 5쪽', href: '/projects/korean-culture-qa/model-report.pdf#page=5' },
       ],
     },
     {
