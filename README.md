@@ -33,7 +33,6 @@ pnpm preview  # 빌드 결과 확인
 - `src/components/SiteHeader.astro`: 이름, 직무·소속, 연구 분야와 연락처.
 - `src/components/FeaturedProject.astro`: 대표 연구의 그림·제목·설명 배치.
 - `src/components/CompetitionAward.astro`: AI 말평 대상·장관상·가 유형 1위를 표시하는 메인 수상 카드. 상세 페이지의 원본 성능 그래프는 유지합니다.
-- `src/components/ProjectVisual.astro`: 실제 논문 수치로 그린 LLM 튜터 정답 누설률 차트.
 - `src/pages/projects/index.astro`: 전체 연구·프로젝트 목록.
 - `src/pages/projects/[slug].astro`: 상세 페이지. 프로젝트마다 자유로운 목차를 사용합니다.
 - `src/styles/global.css`: 색상, 글꼴, 간격과 반응형 스타일.
@@ -42,7 +41,7 @@ pnpm preview  # 빌드 결과 확인
 
 `project-notes.ts`의 각 프로젝트를 하나씩 수정합니다. `description`은 목록의 짧은 설명, `tags`는 주제·기술, `sections`는 상세 본문입니다. 담당 작업은 별도 항목으로 나누지 않고 저자 정보를 발표 정보와 함께 표시합니다. **설명, 기술과 구조도를 모두 확인한 뒤 해당 프로젝트의 `draft`를 `false`로 바꾸면 ‘예시 초안’ 표시가 사라집니다.** 현재 가상 성능 수치는 넣지 않았습니다. 논문 제목과 발표 상태는 제공된 이력서 기준이며 최신 상태로 직접 수정할 수 있습니다.
 
-`shortTitle`은 화면에서 읽기 쉬운 짧은 제목입니다. 원래 논문 제목인 `title`도 전체 목록과 상세 화면에 유지됩니다. `featured` 숫자가 있는 프로젝트가 메인에 표시되며 숫자 순서로 배치됩니다. `visual`은 코드로 그린 대표 그림의 종류입니다. H2DG와 RANGER는 제공된 논문의 원본 그림을 사용합니다. `thumbnail`은 대표 연구 목록의 그림, `cover`는 상세 첫 그림입니다. `paper`에는 공개 논문 페이지 주소 또는 공개를 승인한 PDF 경로를 넣습니다. 사용자 확인에 따라 H2DG 논문과 대회 기술서는 PDF로 제공하며, RANGER 원고 PDF는 저장소와 배포 파일에 포함하지 않습니다.
+`shortTitle`은 화면에서 읽기 쉬운 짧은 제목입니다. 원래 논문 제목인 `title`도 전체 목록과 상세 화면에 유지됩니다. `featured` 숫자가 있는 프로젝트가 메인에 표시되며 숫자 순서로 배치됩니다. `thumbnail`은 대표 연구 목록의 그림, `cover`는 상세 첫 그림입니다. `paper`에는 공개 논문 페이지 주소 또는 공개를 승인한 PDF 경로를 넣습니다. 사용자 확인에 따라 H2DG 논문과 대회 기술서는 PDF로 제공하며, RANGER 원고 PDF는 저장소와 배포 파일에 포함하지 않습니다.
 
 상세 본문은 `sections` 배열에 주제에 맞는 제목과 순서로 작성합니다. 각 섹션의 `blocks`에는 문단(`text`), 그림(`figure`), 표(`table`)를 넣을 수 있습니다. `slug`는 공개한 주소를 유지하려면 변경하지 마세요.
 
@@ -64,7 +63,7 @@ RANGER 게재 후 링크를 복구할 때는 `src/data/ranger.ts`에 주석으�
 }
 ```
 
-그림은 `public/projects/<slug>/`에 넣습니다. `figure`에는 `src`, `alt`, `caption`, `width`, `height`를 적습니다. 수치 표의 `table`에는 `caption`, `columns`, `rows`, `note`를 적습니다. LLM 튜터 연구는 제공된 논문의 Figure 1–3과 표 1을 사용했으며 첫 그림은 상세 페이지 상단에 표시됩니다. H2DG는 제공된 HCLT 2026 논문 버전을 기준으로 원제와 내용을 정리했으며, 원본 구조도·그림 2·표 1과 2의 수치를 사용합니다. 관련 그림과 공개를 승인한 논문 PDF는 `public/projects/agentic-document-vqa/`에 있습니다.
+그림은 `public/projects/<slug>/`에 넣습니다. `figure`에는 `src`, `alt`, `caption`, `width`, `height`를 적습니다. 수치 표의 `table`에는 `caption`, `columns`, `rows`, `note`를 적습니다. LLM 튜터 연구는 대표 카드와 상세 페이지 상단에 논문 Figure 2를, 본문에는 Figure 1·3과 표 1을 표시합니다. H2DG는 제공된 HCLT 2026 논문 버전을 기준으로 원제와 내용을 정리했으며, 원본 구조도·그림 2·표 1과 2의 수치를 사용합니다. 관련 그림과 공개를 승인한 논문 PDF는 `public/projects/agentic-document-vqa/`에 있습니다.
 
 `profile.email`은 텍스트로 표시되며 주소 옆에 이메일 복사 버튼이 있습니다. GitHub 주소도 생략하지 않습니다. 사이트의 기본 주소는 `/`, 전체 목록은 `/projects/`, 상세 주소는 `/projects/<slug>/`입니다.
 

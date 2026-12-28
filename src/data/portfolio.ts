@@ -38,7 +38,6 @@ export interface Project {
   cover?: ProjectFigure;
   shortTitle?: string;
   featured?: number;
-  visual?: 'leakage';
   takeaway?: string;
   draft?: boolean;
   sections: {
@@ -58,6 +57,14 @@ export const profile = {
   email: 'cys9872@naver.com',
 };
 
+const leakageDirection: ProjectFigure = {
+  src: '/projects/llm-tutor-emotions/leakage-direction.png',
+  alt: '누설·비누설 발화의 내부 표현 차이에서 감정별 방향을 추출하고 공통 누설 방향으로 결합하는 과정',
+  caption: '정답을 누설한 발화와 그렇지 않은 발화의 내부 표현을 비교해 공통 방향을 추출하는 과정. 논문 Figure 2.',
+  width: 1840,
+  height: 596,
+};
+
 // 이력서의 연구·프로젝트를 정리했습니다. 배열 순서대로 표시됩니다.
 // slug: 상세 페이지 주소. 기존 주소를 유지하려면 변경하지 마세요.
 // description: 목록용 짧은 설명, tags: 사용 기술, repository: GitHub 링크.
@@ -69,7 +76,8 @@ const sourceProjects: Project[] = [
     slug: 'llm-tutor-emotions',
     shortTitle: '학생 감정에 따른 LLM 튜터의 정답 누설 분석',
     featured: 1,
-    visual: 'leakage',
+    thumbnail: leakageDirection,
+    cover: leakageDirection,
     takeaway: '두려움을 표현한 학생과의 대화에서 세 튜터 모두 정답 누설이 감소했습니다.',
     title: 'Student Emotional States Shift the Pedagogical Behavior of LLM Tutors',
     context: 'EACL 2027 Main Conference · 공동 1저자',
@@ -112,16 +120,6 @@ const sourceProjects: Project[] = [
           {
             type: 'text',
             text: '같은 모델과 문제에서 감정 표현을 바꿨을 때만 정답 누설이 발생한 대화를 골랐습니다. Qwen2.5-14B-Instruct로 누설 여부를 두 번 독립적으로 판정하고, 결과가 일치한 발화의 내부 표현을 분석했습니다.',
-          },
-          {
-            type: 'figure',
-            figure: {
-              src: '/projects/llm-tutor-emotions/leakage-direction.png',
-              alt: '누설·비누설 발화의 내부 표현 차이에서 감정별 방향을 추출하고 공통 누설 방향으로 결합하는 과정',
-              caption: '정답을 누설한 발화와 그렇지 않은 발화의 내부 표현을 비교해 공통 방향을 추출하는 과정. 논문 Figure 2.',
-              width: 1840,
-              height: 596,
-            },
           },
           {
             type: 'text',
