@@ -21,23 +21,22 @@ pnpm preview  # 빌드 결과 확인
 
 ## 내 정보로 수정하기
 
-첫 화면은 짧은 소개, 대표 연구·프로젝트 4개, 나머지 프로젝트, 학력·경력 및 주요 수상 요약으로 구성했습니다. 대표 작업은 LLM 튜터 연구, 국립국어원 AI 말평 경진대회 대상, H2DG, RANGER 순서이며 데스크톱에서 2×2로 배치됩니다. 이력서 전문은 상단의 PDF 링크로 열 수 있습니다.
+첫 화면은 직무·소속과 연구 분야, 대표 연구·프로젝트 4개, 나머지 프로젝트, 학력·경력 및 주요 수상 요약으로 구성했습니다. 대표 작업은 LLM 튜터 연구, 국립국어원 AI 말평 경진대회 대상, H2DG, RANGER 순서이며 데스크톱에서 2×2로 배치됩니다.
 
 - `src/data/portfolio.ts`: 프로필, 원본 프로젝트 제목·발표 정보, LLM 튜터 연구의 검증된 본문.
 - `src/data/document-vqa.ts`: H2DG의 HCLT 2026 논문 기반 설명, 그림, 실험 결과와 코드·논문 링크.
 - `src/data/korean-culture-qa.ts`: AI 말평 대회의 기술서·최종 발표 기반 설명, 원본 성능 그래프, 리더보드 결과와 모델 링크.
 - `src/data/ranger.ts`: RANGER 논문 기반 학습·시스템 설명, 원본 구조도와 성능·비용 비교.
-- `src/data/project-notes.ts`: 나머지 5개 프로젝트의 **예시 초안**. 자료로 확인되지 않은 설명이 포함됩니다.
+- `src/data/project-notes.ts`: 나머지 프로젝트의 **예시 초안**. 자료로 확인되지 않은 설명이 포함됩니다.
 - `src/data/resume.ts`: 원본 이력서에서 정리한 전체 정보의 보관용 데이터.
 - `src/pages/index.astro`: 대표 연구와 소개의 배치, 간략한 경력·수상 내역.
-- `src/components/SiteHeader.astro`: 이름, 소개 문장, 연락처, 이력서 링크.
+- `src/components/SiteHeader.astro`: 이름, 직무·소속, 연구 분야, 연락처와 페이지 메뉴.
 - `src/components/FeaturedProject.astro`: 대표 연구의 그림·제목·설명 배치.
 - `src/components/CompetitionAward.astro`: AI 말평 대상·장관상·가 유형 1위를 표시하는 메인 수상 카드. 상세 페이지의 원본 성능 그래프는 유지합니다.
 - `src/components/ProjectVisual.astro`: 실제 논문 수치로 그린 LLM 튜터 정답 누설률 차트.
 - `src/pages/projects/index.astro`: 전체 연구·프로젝트 목록.
 - `src/pages/projects/[slug].astro`: 상세 페이지. 프로젝트마다 자유로운 목차를 사용합니다.
 - `src/styles/global.css`: 색상, 글꼴, 간격과 반응형 스타일.
-- `public/resume.pdf`: 제공한 이력서 원본. 갱신할 때 같은 이름으로 교체하세요.
 
 ### 예시 초안 교정
 
@@ -67,7 +66,7 @@ RANGER 게재 후 링크를 복구할 때는 `src/data/ranger.ts`에 주석으�
 
 그림은 `public/projects/<slug>/`에 넣습니다. `figure`에는 `src`, `alt`, `caption`, `width`, `height`를 적습니다. 수치 표의 `table`에는 `caption`, `columns`, `rows`, `note`를 적습니다. LLM 튜터 연구는 제공된 논문의 Figure 1–3과 표 1을 사용했으며 첫 그림은 상세 페이지 상단에 표시됩니다. H2DG는 제공된 HCLT 2026 논문 버전을 기준으로 원제와 내용을 정리했으며, 원본 구조도·그림 2·표 1과 2의 수치를 사용합니다. 관련 그림과 공개를 승인한 논문 PDF는 `public/projects/agentic-document-vqa/`에 있습니다.
 
-`profile.email`은 텍스트로 노출되며 복사 버튼이 함께 표시됩니다. GitHub 주소도 생략하지 않습니다. 이전 `/resume/` 주소는 `/resume.pdf`로 연결됩니다. 사이트의 기본 주소는 `/`, 전체 목록은 `/projects/`, 상세 주소는 `/projects/<slug>/`입니다.
+`profile.email`은 텍스트로 표시되며 주소 옆에 이메일 복사 버튼이 있습니다. GitHub 주소도 생략하지 않습니다. 사이트의 기본 주소는 `/`, 전체 목록은 `/projects/`, 상세 주소는 `/projects/<slug>/`입니다.
 
 ## GitHub Pages 배포
 

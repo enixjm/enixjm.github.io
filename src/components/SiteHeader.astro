@@ -12,19 +12,16 @@ const { active = 'home', compact = false } = Astro.props;
 
 <header class:list={['site-header', { 'site-header-compact': compact }]} id="top">
   <div class="header-top">
-    <div>
-      <a class="name" href="/">{profile.name}</a>
-      <p class="field">{profile.field}</p>
-    </div>
+    <a class="name" href="/">{profile.name}</a>
     <nav class="page-nav" aria-label="페이지">
       <a href={active === 'home' ? '#research' : '/'}>연구·프로젝트</a>
       <a href={active === 'home' ? '#about' : '/#about'}>소개</a>
-      <a class="resume-link" href={profile.resume} target="_blank" rel="noopener noreferrer" aria-label="이력서 PDF (새 탭)"><Icon name="document" />이력서 <span class="file-type">PDF</span></a>
     </nav>
   </div>
+  <p class="field">{profile.field}{!compact && ` · ${profile.affiliation}`}</p>
   {!compact && (
-    <p class="introduction">
-      {profile.introduction.map((phrase, index) => <>{index > 0 && ' '}<span>{phrase}</span></>)}
+    <p class="research-areas">
+      {profile.researchAreas.map((area, index) => <>{index > 0 && ' · '}<span>{area}</span></>)}
     </p>
   )}
   <nav class="contact-links" aria-label="연락처">
@@ -36,7 +33,10 @@ const { active = 'home', compact = false } = Astro.props;
       <div class="email-contact">
         <Icon name="mail" />
         <span class="email-address">{profile.email}</span>
-        <button class="copy-email" type="button" data-email={profile.email} aria-label="이메일 주소 복사">복사</button>
+        <button class="copy-email" type="button" data-email={profile.email}>
+          <span class="copy-action"><Icon name="copy" />이메일 복사</span>
+          <span class="copy-success"><Icon name="check" />복사 완료</span>
+        </button>
         <span class="copy-status sr-only" role="status"></span>
       </div>
     )}
@@ -46,24 +46,27 @@ const { active = 'home', compact = false } = Astro.props;
 <script>
   const copyButton = document.querySelector<HTMLButtonElement>('.copy-email');
   const copyStatus = document.querySelector<HTMLElement>('.copy-status');
+  let resetTimer: number;
 
   copyButton?.addEventListener('click', async () => {
     const email = copyButton.dataset.email;
     if (!email || !copyStatus) return;
 
-    copyButton.disabled = true;
-    copyButton.textContent = '복사';
+    window.clearTimeout(resetTimer);
+    copyButton.removeAttribute('data-copied');
     copyStatus.textContent = '';
     copyStatus.classList.add('sr-only');
     try {
       await navigator.clipboard.writeText(email);
-      copyButton.textContent = '복사됨';
+      copyButton.setAttribute('data-copied', '');
       copyStatus.textContent = '이메일 주소를 복사했습니다.';
+      resetTimer = window.setTimeout(() => {
+        copyButton.removeAttribute('data-copied');
+        copyStatus.textContent = '';
+      }, 2000);
     } catch {
       copyStatus.textContent = '주소를 선택해 복사해주세요.';
       copyStatus.classList.remove('sr-only');
-    } finally {
-      copyButton.disabled = false;
     }
   });
 </script>

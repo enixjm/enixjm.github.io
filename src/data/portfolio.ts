@@ -52,10 +52,10 @@ export interface Project {
 export const profile = {
   name: '최연석',
   field: 'AI / NLP Engineer',
+  affiliation: 'Konkuk University',
+  researchAreas: ['LLM Post-Training', 'Agentic RAG', 'Multimodal AI'],
   github: 'https://github.com/enixjm',
   email: 'cys9872@naver.com',
-  introduction: ['건국대학교 NLP Lab에서', 'LLM Post-Training과', 'Agentic RAG를 연구합니다.'],
-  resume: '/resume.pdf',
 };
 
 // 이력서의 연구·프로젝트를 정리했습니다. 배열 순서대로 표시됩니다.
