@@ -30,7 +30,7 @@ pnpm preview  # 빌드 결과 확인
 - `src/data/project-notes.ts`: 나머지 프로젝트의 **예시 초안**. 자료로 확인되지 않은 설명이 포함됩니다.
 - `src/data/resume.ts`: 원본 이력서에서 정리한 전체 정보의 보관용 데이터.
 - `src/pages/index.astro`: 대표 연구와 소개의 배치, 간략한 경력·수상 내역.
-- `src/components/SiteHeader.astro`: 이름, 직무·소속, 연구 분야, 연락처와 페이지 메뉴.
+- `src/components/SiteHeader.astro`: 이름, 직무·소속, 연구 분야와 연락처.
 - `src/components/FeaturedProject.astro`: 대표 연구의 그림·제목·설명 배치.
 - `src/components/CompetitionAward.astro`: AI 말평 대상·장관상·가 유형 1위를 표시하는 메인 수상 카드. 상세 페이지의 원본 성능 그래프는 유지합니다.
 - `src/components/ProjectVisual.astro`: 실제 논문 수치로 그린 LLM 튜터 정답 누설률 차트.

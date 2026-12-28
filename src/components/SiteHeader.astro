@@ -3,21 +3,14 @@ import Icon from './Icon.astro';
 import { profile } from '../data/portfolio';
 
 interface Props {
-  active?: 'home' | 'projects';
   compact?: boolean;
 }
 
-const { active = 'home', compact = false } = Astro.props;
+const { compact = false } = Astro.props;
 ---
 
 <header class:list={['site-header', { 'site-header-compact': compact }]} id="top">
-  <div class="header-top">
-    <a class="name" href="/">{profile.name}</a>
-    <nav class="page-nav" aria-label="페이지">
-      <a href={active === 'home' ? '#research' : '/'}>연구·프로젝트</a>
-      <a href={active === 'home' ? '#about' : '/#about'}>소개</a>
-    </nav>
-  </div>
+  <a class="name" href="/">{profile.name}</a>
   <p class="field">{profile.field}{!compact && ` · ${profile.affiliation}`}</p>
   {!compact && (
     <p class="research-areas">
