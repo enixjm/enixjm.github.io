@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 <div
   class="competition-award"
   role="img"
-  aria-label="2025 국립국어원 AI 말평 경진대회 대상, 문화체육관광부 장관상. 팀 KUNLP, 한국문화 질의응답 가 유형 리더보드 49개 팀 중 1위."
+  aria-label="2025 국립국어원 AI 말평 경진대회 대상, 문화체육관광부 장관상. 팀 KUNLP, 한국문화 질의응답 가 유형 리더보드 1위."
 >
   <div class="award-panel" aria-hidden="true">
     <p class="award-event">2025 <span>·</span> 한국문화 질의응답</p>
@@ -18,7 +18,7 @@ import Icon from './Icon.astro';
     </div>
     <div class="award-standing">
       <span>가 유형 리더보드</span>
-      <p><strong>1위</strong><span> / 49개 팀</span></p>
+      <strong>1위</strong>
     </div>
   </div>
 </div>
@@ -66,7 +66,7 @@ import Icon from './Icon.astro';
   .award-trophy :global(.icon) { width: clamp(52px, 15cqw, 78px); height: auto; }
   .award-standing {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
     padding-top: 3cqw;
@@ -75,10 +75,10 @@ import Icon from './Icon.astro';
     line-height: 1.4;
     color: #777263;
   }
-  .award-standing p { white-space: nowrap; }
   .award-standing strong {
-    font-size: clamp(14px, 3.6cqw, 19px);
-    font-weight: 600;
+    font-size: clamp(17px, 4.8cqw, 24px);
+    line-height: 1.1;
+    font-weight: 650;
     color: #514a37;
   }
 </style>
