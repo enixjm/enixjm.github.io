@@ -54,7 +54,7 @@ export const profile = {
   field: 'AI / NLP Engineer',
   github: 'https://github.com/enixjm',
   email: 'cys9872@naver.com',
-  introduction: '건국대학교 NLP Lab에서 언어 모델의 후학습과 검색 에이전트를 연구합니다.',
+  introduction: ['건국대학교 NLP Lab에서', 'LLM Post-Training과', 'Agentic RAG를 연구합니다.'],
   resume: '/resume.pdf',
 };
 
@@ -192,15 +192,6 @@ const sourceProjects: Project[] = [
     slug: 'scene-graph-vqa',
     title: '질문 기반 Scene Graph를 활용한 Visual Question Answering 성능 향상',
     context: 'KCC 2025.07 · JOK 확장 논문 심사 중 · 1저자',
-    description: '',
-    tags: [],
-    repository: '',
-    sections: [],
-  },
-  {
-    slug: 'locca-frame',
-    title: 'LoCCA-Frame: 질환 예측 기반 정신 건강 상담 역량 향상을 위한 저비용 전략 프롬프트 프레임워크',
-    context: 'KCC 2025.07 · 공저자',
     description: '',
     tags: [],
     repository: '',

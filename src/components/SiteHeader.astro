@@ -22,7 +22,11 @@ const { active = 'home', compact = false } = Astro.props;
       <a class="resume-link" href={profile.resume} target="_blank" rel="noopener noreferrer" aria-label="이력서 PDF (새 탭)"><Icon name="document" />이력서 <span class="file-type">PDF</span></a>
     </nav>
   </div>
-  {!compact && <p class="introduction">{profile.introduction}</p>}
+  {!compact && (
+    <p class="introduction">
+      {profile.introduction.map((phrase, index) => <>{index > 0 && ' '}<span>{phrase}</span></>)}
+    </p>
+  )}
   <nav class="contact-links" aria-label="연락처">
     <a href={profile.github}>
       <Icon name="github" />

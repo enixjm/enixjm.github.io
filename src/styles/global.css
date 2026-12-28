@@ -31,6 +31,7 @@ img { max-width: 100%; }
 .page-nav a:hover { text-decoration: underline; }
 .file-type { font-size: .75rem; color: var(--muted); }
 .introduction { max-width: 38rem; margin-top: 28px; font-size: 1.375rem; line-height: 1.75; letter-spacing: -.025em; word-break: keep-all; overflow-wrap: anywhere; }
+.introduction span { display: inline-block; }
 .introduction, .featured-copy h3, .detail-header h1 { text-wrap: balance; }
 .contact-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; margin-top: 18px; color: #50575d; font-size: .875rem; line-height: 1.5; }
 .contact-links > a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; max-width: 100%; overflow-wrap: anywhere; text-decoration: none; }

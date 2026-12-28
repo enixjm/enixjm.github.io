@@ -24,16 +24,6 @@ export const projectNotes: Record<string, Partial<Project>> = {
       { id: 'selecting-subgraphs', title: '객체 선택과 관계 추론의 오류 분석', blocks: [{ type: 'text', text: '선별한 그래프를 이미지와 함께 모델에 전달해 답변을 생성합니다. 잘못된 객체를 선택한 경우와 객체는 맞게 찾았지만 관계를 잘못 해석한 경우를 나눠 오류를 분석합니다.' }] },
     ],
   },
-  'locca-frame': {
-    shortTitle: 'LoCCA-Frame: 상담 응답을 위한 전략 프롬프트',
-    draft: true,
-    description: '상담 대화의 맥락에 맞는 응답 전략을 프롬프트에 반영하고, 전략별 응답 품질을 비교합니다.',
-    tags: ['Prompting', 'Dialogue Evaluation'],
-    sections: [
-      { id: 'response-strategies', title: '맥락 분석과 응답 생성 분리', blocks: [{ type: 'text', text: '같은 공감 표현이 반복되는 문제를 줄이기 위해 대화 맥락 분석과 응답 생성을 나눕니다. 먼저 응답 전략을 선택하고, 이를 생성 프롬프트에 반영해 질문과 답변이 대화 흐름에 맞게 이어지도록 합니다.' }] },
-      { id: 'comparing-prompts', title: '동일한 대화에서 전략별 응답 비교', blocks: [{ type: 'text', text: '같은 대화에 여러 전략 프롬프트를 적용하고 응답의 관련성, 일관성, 반복성을 비교합니다. 이 초안에서 다루는 범위는 응답 품질이며, 임상적 효과를 검증한 결과는 아닙니다.' }] },
-    ],
-  },
   'music-transcription': {
     shortTitle: '악보 이미지 변환과 온디바이스 피아노 전사',
     draft: true,

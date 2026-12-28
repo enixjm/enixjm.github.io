@@ -6,7 +6,7 @@ import { profile, projects } from '../data/portfolio';
 const featured = projects.filter((project) => project.featured).sort((a, b) => a.featured! - b.featured!);
 const otherProjects = projects.filter((project) => !project.featured);
 ---
-<Layout title={`${profile.name} — AI · NLP 연구와 프로젝트`} description={profile.introduction}>
+<Layout title={`${profile.name} — AI · NLP 연구와 프로젝트`} description={profile.introduction.join(' ')}>
   <div class="page home-page">
     <SiteHeader />
     <main id="main">

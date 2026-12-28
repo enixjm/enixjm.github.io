@@ -15,14 +15,14 @@ const framework: ProjectFigure = {
 
 export const rangerProject: Project = {
   slug: 'ranger',
-  shortTitle: 'RANGER: 5,000개 질문으로 학습한 다단계 검색 에이전트',
+  shortTitle: 'RANGER: 검색을 언제 멈출지 학습한 LLM 에이전트',
   title: 'RANGER: Data-Efficient Reinforcement Learning for Multi-hop Retrieval Agents',
   context: 'EACL 2027 Industry Track 게재 승인',
   featured: 4,
   draft: false,
   thumbnail: framework,
   cover: framework,
-  description: '모델이 만든 검색 경로로 SFT와 GRPO를 진행하고, 답변 생성과 검색 종료 판단을 함께 학습했습니다.',
+  description: '질문 5,000개로 다단계 검색 경로를 생성했습니다. SFT와 GRPO를 적용해 모델이 추가 검색과 답변 생성 중 하나를 선택하도록 학습했습니다.',
   takeaway: '1,000문항 평가에서 SFT 모델 대비 F1은 4.83점 높아지고, 질문당 생성 토큰은 50.6% 줄었습니다.',
   tags: ['Multi-hop RAG', 'GRPO', 'vLLM', 'LoRA', 'BM25'],
   repository: '',
