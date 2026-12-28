@@ -53,6 +53,7 @@ img { max-width: 100%; }
 .featured-image { display: block; text-decoration: none; }
 .visual-source { margin-top: 10px; font-size: .75rem; color: var(--muted); }
 .featured-copy { margin-top: 22px; }
+.featured-media:has(.visual-source) + .featured-copy { margin-top: 6px; }
 .featured-lead .featured-copy { margin-top: 0; }
 .featured-context { color: var(--muted); font-size: .8125rem; line-height: 1.6; }
 .featured-copy h3 { margin-top: 10px; font-size: 1.375rem; line-height: 1.5; letter-spacing: -.035em; font-weight: 550; word-break: keep-all; overflow-wrap: anywhere; }
