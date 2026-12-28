@@ -22,8 +22,8 @@ export const rangerProject: Project = {
   draft: false,
   thumbnail: framework,
   cover: framework,
-  description: '질문 5,000개로 다단계 검색 경로를 생성했습니다. SFT와 GRPO를 적용해 모델이 추가 검색과 답변 생성 중 하나를 선택하도록 학습했습니다.',
-  takeaway: '1,000문항 평가에서 SFT 모델 대비 F1은 4.83점 높아지고, 질문당 생성 토큰은 50.6% 줄었습니다.',
+  description: 'GRPO로 다단계 검색의 종료 시점 학습. SFT 대비 F1 4.83점 상승, 질문당 생성 토큰 수 50.6% 감소.',
+  takeaway: 'MuSiQue 질문 5,000개로 학습 후 4개 데이터셋의 1,000문항으로 평가.',
   tags: ['Multi-hop RAG', 'GRPO', 'vLLM', 'LoRA', 'BM25'],
   repository: '',
   // 게재 후 로그인 없이 열리는 최종 공개 주소를 확인하고 아래 paper 항목을 활성화합니다.

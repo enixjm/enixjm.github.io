@@ -19,8 +19,8 @@ export const koreanCultureQaProject: Project = {
   title: '2025 국립국어원 AI 말평 경진대회 · 한국문화 질의응답',
   context: '2025 · 팀 KUNLP · 문화체육관광부 장관상 · KT 특별상',
   featured: 2,
-  description: 'Midm 모델에 GRPO와 응답 유형별 자기 교정을 적용해 한국문화 질의응답 성능을 개선했습니다.',
-  takeaway: '가 유형 49개 팀 중 정량 평가 1위를 기록하고, 최종 평가에서 대상과 KT 특별상을 수상했습니다.',
+  description: 'Midm에 GRPO와 문항 유형별 답변 교정 적용. 한국문화 질의응답 가 유형에서 75.51점으로 1위.',
+  takeaway: '가 유형 49개 팀 중 서술형 1위, 단답형 공동 1위, 선다형 3위.',
   tags: ['GRPO', 'VERL', 'Self-Consistency', 'Korean QA'],
   repository: '',
   resources: [

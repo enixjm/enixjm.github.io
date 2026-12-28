@@ -78,7 +78,7 @@ const sourceProjects: Project[] = [
     featured: 1,
     thumbnail: leakageDirection,
     cover: leakageDirection,
-    takeaway: '두려움을 표현한 학생과의 대화에서 세 튜터 모두 정답 누설이 감소했습니다.',
+    takeaway: '학생이 두려움을 표현한 대화에서 모델별 정답 누설률 4.33~8.04%p 감소.',
     title: 'Student Emotional States Shift the Pedagogical Behavior of LLM Tutors',
     context: 'EACL 2027 Main Conference · 공동 1저자',
     description: '여섯 가지 감정 조건에서 LLM 튜터 3종의 응답 비교. 내부 활성값 조절로 TutorRL의 정답 누설률 평균 5.56%p 감소.',

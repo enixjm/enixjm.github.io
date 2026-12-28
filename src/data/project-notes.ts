@@ -7,7 +7,7 @@ export const projectNotes: Record<string, Partial<Project>> = {
   'grpo-text-simplification': {
     shortTitle: 'GRPO를 활용한 텍스트 단순화',
     draft: true,
-    description: '문장을 쉽게 고치면서 원문의 사실관계를 유지하도록, 가독성과 사실성을 함께 보상하는 학습 방법을 다룹니다.',
+    description: '가독성과 사실성을 함께 반영한 GRPO 보상 설계. 문장을 쉽게 바꾸는 과정에서 원문의 수치와 조건이 유지되는지 평가.',
     tags: ['GRPO', 'Text Simplification', 'Multi-objective Learning'],
     sections: [
       { id: 'simplicity-and-meaning', title: '문장 단순화 과정의 정보 손실', blocks: [{ type: 'text', text: '긴 문장을 나누고 어려운 표현을 바꾸는 과정에서 조건이나 인과관계까지 빠질 수 있습니다. 읽기 쉬운 문장을 만들면서도 원문의 숫자, 주체, 조건을 유지하는 것이 목표입니다.' }] },
@@ -17,7 +17,7 @@ export const projectNotes: Record<string, Partial<Project>> = {
   'scene-graph-vqa': {
     shortTitle: '질문에 맞춘 Scene Graph 기반 VQA',
     draft: true,
-    description: '이미지 속 객체와 관계에서 질문에 필요한 부분을 골라, 시각 질의응답 모델에 제공하는 방법을 다룹니다.',
+    description: '이미지에서 질문과 관련된 객체와 관계를 골라 서브그래프 구성. 객체 선택 오류와 관계 추론 오류를 구분해 분석.',
     tags: ['Scene Graph', 'Visual Question Answering'],
     sections: [
       { id: 'question-specific-relations', title: '질문별 서브그래프 구성', blocks: [{ type: 'text', text: '같은 이미지라도 질문에 따라 필요한 객체와 관계가 달라집니다. 질문에 등장하는 대상을 먼저 찾고, 그 주변 관계를 확장해 답변에 사용할 서브그래프를 구성합니다.' }] },
@@ -27,7 +27,7 @@ export const projectNotes: Record<string, Partial<Project>> = {
   'music-transcription': {
     shortTitle: '악보 이미지 변환과 온디바이스 피아노 전사',
     draft: true,
-    description: '악보 이미지의 MusicXML 변환과 모바일에서 실행되는 피아노 전사 모델을 개발했습니다.',
+    description: '악보 이미지에서 음표와 기호를 인식해 MusicXML로 변환. 모바일에서 피아노 연주를 음표 단위로 전사.',
     tags: ['Optical Music Recognition', 'On-device ML', 'Backend'],
     sections: [
       { id: 'two-inputs-one-score', title: '악보 이미지 인식과 피아노 음 추정', blocks: [{ type: 'text', text: '악보 이미지의 음표와 기호를 인식해 MusicXML로 변환합니다. 피아노 연주에서는 음의 시작과 길이를 추정합니다. 사진이나 연주를 사용자가 편집할 수 있는 악보로 바꾸는 것이 목표입니다.' }] },
@@ -37,7 +37,7 @@ export const projectNotes: Record<string, Partial<Project>> = {
   'vision-object-warning': {
     shortTitle: '실시간 접근 물체 감지·경고 시스템',
     draft: true,
-    description: '카메라 영상에서 물체를 탐지하고, 접근 여부에 따라 사용자에게 경고하는 시스템입니다.',
+    description: '카메라 영상에서 접근하는 물체를 실시간으로 감지해 경고. 조도와 배경에 따른 경고 지연과 반복 여부 점검.',
     tags: ['Computer Vision', 'Object Detection', 'Real-time Inference'],
     sections: [
       { id: 'from-detection-to-warning', title: '접근 여부에 따른 경고 조건', blocks: [{ type: 'text', text: '탐지한 물체를 모두 알리면 불필요한 경고가 많아집니다. 시간에 따른 탐지 결과의 변화를 이용해 접근 여부를 구분하고, 경고가 필요한 조건을 정합니다.' }] },
