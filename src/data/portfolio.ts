@@ -81,7 +81,7 @@ const sourceProjects: Project[] = [
     takeaway: '두려움을 표현한 학생과의 대화에서 세 튜터 모두 정답 누설이 감소했습니다.',
     title: 'Student Emotional States Shift the Pedagogical Behavior of LLM Tutors',
     context: 'EACL 2027 Main Conference · 공동 1저자',
-    description: '학생의 감정에 따라 LLM 튜터가 정답을 얼마나 쉽게 알려주는지 분석하고, 내부 활성값을 조절해 정답 누설을 줄였습니다.',
+    description: '여섯 가지 감정 조건에서 LLM 튜터 3종의 응답 비교. 내부 활성값 조절로 TutorRL의 정답 누설률 평균 5.56%p 감소.',
     tags: ['LLM Evaluation', 'Mechanistic Interpretability', 'Activation Intervention'],
     repository: 'https://github.com/KUNLP/Emotion-Tutor-Pedagogy',
     sections: [
