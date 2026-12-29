@@ -4,6 +4,8 @@ import { koreanCultureQaProject } from './korean-culture-qa';
 import { rangerProject } from './ranger';
 import { textSimplificationProject } from './text-simplification';
 import { sceneGraphVqaProject } from './scene-graph-vqa';
+import { textAugmentationProject } from './text-augmentation';
+import { musicTranscriptionProject } from './music-transcription';
 
 export interface ProjectFigure {
   src: string;
@@ -19,7 +21,7 @@ export interface ProjectTable {
   rows: string[][];
   note: string;
   highlightedRows?: number[];
-  variant?: 'leaderboard' | 'comparison';
+  variant?: 'leaderboard' | 'comparison' | 'unit-score';
 }
 
 export type ProjectBlock =
@@ -191,15 +193,8 @@ const sourceProjects: Project[] = [
   koreanCultureQaProject,
   textSimplificationProject,
   sceneGraphVqaProject,
-  {
-    slug: 'music-transcription',
-    title: '악보 이미지 MusicXML 변환 및 온디바이스 피아노 전사',
-    context: '2021.06–2021.12 · SW 마에스트로 · ML / Backend',
-    description: '',
-    tags: [],
-    repository: '',
-    sections: [],
-  },
+  textAugmentationProject,
+  musicTranscriptionProject,
   {
     slug: 'vision-object-warning',
     title: '실시간 Vision 기반 접근 물체 경고 시스템',

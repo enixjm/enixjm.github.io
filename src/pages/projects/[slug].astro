@@ -66,7 +66,18 @@ const introduction = project.abstract || project.description;
                 <thead><tr>{block.table.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
                 <tbody>
                   {block.table.rows.map((row, rowIndex) => (
-                    <tr class:list={{ 'result-row-highlight': block.table.highlightedRows?.includes(rowIndex) }}>{row.map((cell, index) => index === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>)}</tr>
+                    <tr class:list={{ 'result-row-highlight': block.table.highlightedRows?.includes(rowIndex) }}>
+                      {row.map((cell, index) => index === 0 ? (
+                        <th scope="row">{cell}</th>
+                      ) : block.table.variant === 'unit-score' ? (
+                        <td>
+                          <span class="unit-score">
+                            <span aria-hidden="true" class="score-track"><span style={{ width: `${Number(cell) * 100}%` }} /></span>
+                            {cell}
+                          </span>
+                        </td>
+                      ) : <td>{cell}</td>)}
+                    </tr>
                   ))}
                 </tbody>
               </table>
