@@ -18,9 +18,17 @@ const otherProjects = projects.filter((project) => !project.featured);
       <section class="other-work" aria-labelledby="other-title">
         <div class="section-heading"><h2 id="other-title">그 외 프로젝트</h2></div>
         <ul class="compact-project-list">
-          {otherProjects.map((project) => (
-            <li><a href={`/projects/${project.slug}/`}><div><h3>{project.shortTitle || project.title}</h3><p>{project.context}</p></div>{project.draft && <span class="draft-label">예시 초안</span>}</a></li>
-          ))}
+          {otherProjects.map((project) => {
+            const Row = project.href ? 'a' : 'div';
+            return (
+              <li>
+                <Row href={project.href}>
+                  <div><h3>{project.shortTitle || project.title}</h3><p>{project.context}</p></div>
+                  {project.draft && <span class="draft-label">예시 초안</span>}
+                </Row>
+              </li>
+            );
+          })}
         </ul>
       </section>
       <section class="about-section" id="about" aria-labelledby="about-title">
@@ -37,6 +45,7 @@ const otherProjects = projects.filter((project) => !project.featured);
             <li><span>2026</span><p>HCLT 최우수논문상</p></li>
             <li><span>2025</span><p>국립국어원 AI 말평 경진대회 대상<small>문화체육관광부 장관상 · 팀 KUNLP</small></p></li>
             <li><span>2025</span><p>KCC 우수논문상</p></li>
+            <li><span>2020</span><p>제3회 KB국민은행 소프트웨어 경진대회 특별상</p></li>
           </ul></div>
         </div>
       </section>

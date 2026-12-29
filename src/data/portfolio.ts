@@ -196,4 +196,9 @@ const sourceProjects: Project[] = [
 ];
 
 // 초안은 로컬 개발 서버에서만 목록과 상세 페이지에 표시합니다.
-export const projects = sourceProjects.filter((project) => import.meta.env.DEV || !project.draft);
+export const projects = sourceProjects
+  .filter((project) => import.meta.env.DEV || !project.draft)
+  .map((project) => ({
+    ...project,
+    href: project.sections.length ? `/projects/${project.slug}/` : undefined,
+  }));

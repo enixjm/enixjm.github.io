@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { projects } from '../data/portfolio';
 
-const paths = ['/', '/projects/', ...projects.map((project) => `/projects/${project.slug}/`)];
+const paths = ['/', '/projects/', ...projects.flatMap(({ href }) => href ? [href] : [])];
 
 export const GET: APIRoute = ({ site }) => new Response(
   `<?xml version="1.0" encoding="UTF-8"?>

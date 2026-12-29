@@ -30,7 +30,7 @@ pnpm preview  # 빌드 결과 확인
 - `src/data/ranger.ts`: RANGER 논문 기반 학습·시스템 설명, 원본 구조도와 성능·비용 비교.
 - `src/data/scene-graph-vqa.ts`에 KCC 2025 논문집 593–595쪽의 질문별 서브그래프 구성 방법과 GQA 평가 결과를 정리했습니다. 그림 1은 원문에서 추출하고 표 1은 질문 유형별로 행과 열을 바꿔 표시했습니다. 논문은 DBpia로 연결합니다.
 - `src/data/music-transcription.ts`에 Cantabile의 악보 인식과 연주 피드백을 정리했습니다. 2021년 한국지능정보시스템학회 추계 발표자료의 그림과 사례별 인식 건수, App Store 1.0.8 등록 화면을 사용했습니다.
-- `src/data/vision-object-warning.ts`에 접근 물체 경고 시스템의 객체 검출 성능과 카메라 연동 시 지연 시간을 정리했습니다.
+- `src/data/vision-object-warning.ts`는 접근 물체 경고 시스템의 제목과 대회·수상·팀장 이력을 담습니다. `sections`가 비어 있으면 목록에만 표시하며 기존 상세 주소는 전체 목록의 해당 항목으로 연결됩니다.
 - `src/data/resume.ts`: 원본 이력서에서 정리한 전체 정보의 보관용 데이터.
 - `src/pages/index.astro`: 대표 연구와 소개의 배치, 간략한 경력·수상 내역.
 - `src/components/SiteHeader.astro`: 이름, 직무·소속, 연구 분야와 연락처.
