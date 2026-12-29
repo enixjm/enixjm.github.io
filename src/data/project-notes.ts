@@ -3,51 +3,6 @@ import type { Project } from './portfolio';
 // 제목과 발표 정보는 portfolio.ts, 수상 및 개발 이력은 resume.ts 기준입니다.
 // 설명용 예시와 세부 구현을 확인한 프로젝트만 draft: false로 변경하세요.
 export const projectNotes: Record<string, Partial<Project>> = {
-  'scene-graph-vqa': {
-    shortTitle: '질문별 서브그래프를 이용한 시각 질의응답',
-    draft: true,
-    description: '이미지의 장면 그래프에서 질문에 필요한 객체와 관계를 선별하는 시각 질의응답 연구.',
-    abstract: '한 장면에 같은 종류의 객체가 여러 개 있으면 객체명만으로 질문의 대상을 특정하기 어렵다. 시각 질의응답(VQA)에서 질문에 따라 필요한 객체와 그 사이의 관계를 선별하여 서브그래프를 구성하는 방법을 연구하였다.',
-    tags: ['Scene Graph', 'Visual Question Answering'],
-    sections: [
-      {
-        id: 'question-specific-relations',
-        title: '공간 관계에 따른 대상 식별',
-        blocks: [
-          {
-            type: 'text',
-            text: '장면 그래프는 이미지 속 객체를 노드로, 객체 간 관계를 간선으로 표현한다. 예를 들어 한 장면에 책상 위의 흰색 컵과 선반 위의 파란색 컵이 함께 있다고 가정한다. 두 질문 모두 컵의 색을 묻지만, 답을 결정하는 간선은 서로 다르다.',
-          },
-          {
-            type: 'table',
-            table: {
-              caption: '동일한 장면에서 질문에 따라 달라지는 근거',
-              columns: ['질문', '선택한 관계', '답변'],
-              rows: [
-                ['책상 위 컵은 무슨 색인가?', '컵 A → 책상 위', '흰색'],
-                ['선반 위 컵은 무슨 색인가?', '컵 B → 선반 위', '파란색'],
-              ],
-              note: '서브그래프 구성을 설명하기 위한 가상 사례이다.',
-            },
-          },
-        ],
-      },
-      {
-        id: 'selecting-subgraphs',
-        title: '근거 선택과 속성 판별의 오류 구분',
-        blocks: [
-          {
-            type: 'text',
-            text: '모델이 첫 번째 질문에 ‘파란색’이라고 답했다면 두 가지 원인을 생각할 수 있다. 선반 위의 컵을 선택했거나, 책상 위의 컵을 선택하고도 색을 잘못 판별한 경우이다. 최종 답변만으로는 두 오류를 구분할 수 없다.',
-          },
-          {
-            type: 'text',
-            text: '선택한 서브그래프에 책상과 컵 A를 잇는 간선이 포함되었는지 확인하면, 질문의 대상을 좁히는 단계와 해당 객체의 속성을 읽는 단계를 나누어 분석할 수 있다.',
-          },
-        ],
-      },
-    ],
-  },
   'music-transcription': {
     shortTitle: '악보 인식과 온디바이스 피아노 전사',
     draft: true,

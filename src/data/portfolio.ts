@@ -3,6 +3,7 @@ import { documentVqaProject } from './document-vqa';
 import { koreanCultureQaProject } from './korean-culture-qa';
 import { rangerProject } from './ranger';
 import { textSimplificationProject } from './text-simplification';
+import { sceneGraphVqaProject } from './scene-graph-vqa';
 
 export interface ProjectFigure {
   src: string;
@@ -189,15 +190,7 @@ const sourceProjects: Project[] = [
   documentVqaProject,
   koreanCultureQaProject,
   textSimplificationProject,
-  {
-    slug: 'scene-graph-vqa',
-    title: '질문 기반 Scene Graph를 활용한 Visual Question Answering 성능 향상',
-    context: 'KCC 2025.07 · 우수논문상 · JOK 확장 논문 심사 중 · 1저자',
-    description: '',
-    tags: [],
-    repository: '',
-    sections: [],
-  },
+  sceneGraphVqaProject,
   {
     slug: 'music-transcription',
     title: '악보 이미지 MusicXML 변환 및 온디바이스 피아노 전사',
