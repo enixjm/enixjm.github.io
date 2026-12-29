@@ -6,7 +6,7 @@ export const musicTranscriptionProject: Project = {
   slug: 'music-transcription',
   shortTitle: 'Cantabile 피아노 연습 앱',
   title: '피아노 콘텐츠 자동 생성을 위한 이미지 악보의 MusicXML 변환에 관한 연구',
-  context: '2021.06–2021.12 · SW 마에스트로 · Trainee Award',
+  context: '2021.06–2021.12 · SW 마에스트로 12기',
   description: '악보 이미지의 MusicXML 변환과 온디바이스 피아노 전사. 난이도별 악보와 연주 피드백을 제공하는 iOS 앱 출시.',
   abstract: 'Cantabile은 같은 곡을 초급·중급·고급 악보로 연습하고 자신의 연주를 악보와 비교할 수 있는 피아노 학습 앱이다. 인쇄 악보에서 음표와 기호를 인식하여 MusicXML로 변환하고, 사용자가 연주한 음은 모바일 기기에서 직접 추정하였다.',
   tags: ['Optical Music Recognition', 'YOLOv5', 'MusicXML', 'On-device ML', 'Flutter'],

@@ -29,13 +29,13 @@ export const resume = {
     },
     {
       organization: 'Software Maestro (SW 마에스트로)',
-      role: 'Trainee · ML / Backend',
+      role: '12기 · ML / Backend',
       period: '2021.06–2021.12',
       points: [
         '악보 이미지의 MusicXML 변환 모델과 온디바이스 피아노 transcription 모델 개발',
         '모바일 앱 탑재를 위한 모델 경량화 및 추론 최적화',
         'Serverless 기반 백엔드와 자동 배포 파이프라인 구축',
-        '연구 결과 KIISS 논문 게재 · Trainee Award 수상',
+        '연구 결과 KIISS 논문 게재',
       ],
     },
   ],
