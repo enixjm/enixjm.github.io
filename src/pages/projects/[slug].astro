@@ -55,7 +55,7 @@ const { project } = Astro.props;
         ) : (
           <>
             <div class="result-table-wrap" role="region" aria-label={block.table.caption} tabindex="0">
-              <table class:list={['result-table', { 'result-table-leaderboard': block.table.variant === 'leaderboard' }]}>
+              <table class:list={['result-table', block.table.variant && `result-table-${block.table.variant}`]}>
                 <caption>{block.table.caption}</caption>
                 <thead><tr>{block.table.columns.map((column) => <th scope="col">{column}</th>)}</tr></thead>
                 <tbody>

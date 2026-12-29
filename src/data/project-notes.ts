@@ -4,16 +4,6 @@ import type { Project } from './portfolio';
 // 아래 설명과 방법은 원문으로 검증되지 않은 가상 내용이 포함되어 있습니다.
 // 실제 내용으로 교정한 프로젝트만 draft: false로 변경하세요.
 export const projectNotes: Record<string, Partial<Project>> = {
-  'grpo-text-simplification': {
-    shortTitle: 'GRPO를 활용한 텍스트 단순화',
-    draft: true,
-    description: '가독성과 사실성을 함께 반영한 GRPO 보상 설계. 문장을 쉽게 바꾸는 과정에서 원문의 수치와 조건이 유지되는지 평가.',
-    tags: ['GRPO', 'Text Simplification', 'Multi-objective Learning'],
-    sections: [
-      { id: 'simplicity-and-meaning', title: '문장 단순화 과정의 정보 손실', blocks: [{ type: 'text', text: '긴 문장을 나누고 어려운 표현을 바꾸는 과정에서 조건이나 인과관계까지 빠질 수 있습니다. 읽기 쉬운 문장을 만들면서도 원문의 숫자, 주체, 조건을 유지하는 것이 목표입니다.' }] },
-      { id: 'multiple-rewards', title: '가독성과 사실성을 반영한 보상', blocks: [{ type: 'text', text: '같은 원문에서 생성한 여러 결과를 가독성과 사실성으로 평가하고, 점수를 GRPO 보상으로 사용합니다. 두 보상의 비중을 바꿔 결과를 비교하고, 숫자·주체·조건이 달라지는 오류를 따로 살펴봅니다.' }] },
-    ],
-  },
   'scene-graph-vqa': {
     shortTitle: '질문에 맞춘 Scene Graph 기반 VQA',
     draft: true,

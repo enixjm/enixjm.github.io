@@ -2,6 +2,7 @@ import { projectNotes } from './project-notes';
 import { documentVqaProject } from './document-vqa';
 import { koreanCultureQaProject } from './korean-culture-qa';
 import { rangerProject } from './ranger';
+import { textSimplificationProject } from './text-simplification';
 
 export interface ProjectFigure {
   src: string;
@@ -17,7 +18,7 @@ export interface ProjectTable {
   rows: string[][];
   note: string;
   highlightedRows?: number[];
-  variant?: 'leaderboard';
+  variant?: 'leaderboard' | 'comparison';
 }
 
 export type ProjectBlock =
@@ -177,15 +178,7 @@ const sourceProjects: Project[] = [
   rangerProject,
   documentVqaProject,
   koreanCultureQaProject,
-  {
-    slug: 'grpo-text-simplification',
-    title: 'GRPO 기반 다중 보상 강화학습을 통한 텍스트 단순화에서의 가독성–사실성 상충관계 완화',
-    context: 'HCLT & KCL 2025.10 · 1저자',
-    description: '',
-    tags: [],
-    repository: '',
-    sections: [],
-  },
+  textSimplificationProject,
   {
     slug: 'scene-graph-vqa',
     title: '질문 기반 Scene Graph를 활용한 Visual Question Answering 성능 향상',

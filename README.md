@@ -25,6 +25,7 @@ pnpm preview  # 빌드 결과 확인
 
 - `src/data/portfolio.ts`: 프로필, 원본 프로젝트 제목·발표 정보, LLM 튜터 연구의 검증된 본문.
 - `src/data/document-vqa.ts`: H2DG의 HCLT 2026 논문 기반 설명, 그림, 실험 결과와 코드·논문 링크.
+- `src/data/text-simplification.ts`에 HCLT-KACL 2025 논문집 19–24쪽의 GRPO 학습 과정과 문장 비교, 평가 결과를 정리했습니다. 그림 1은 `public/projects/grpo-text-simplification/`에, 논문 원문은 학회 공식 논문집 링크로 제공합니다.
 - `src/data/korean-culture-qa.ts`: AI 말평 대회의 기술서·최종 발표 기반 설명, 원본 성능 그래프, 리더보드 결과와 모델 링크.
 - `src/data/ranger.ts`: RANGER 논문 기반 학습·시스템 설명, 원본 구조도와 성능·비용 비교.
 - `src/data/project-notes.ts`: 나머지 프로젝트의 **예시 초안**. 자료로 확인되지 않은 설명이 포함됩니다.
