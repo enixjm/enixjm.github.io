@@ -29,7 +29,7 @@ const introduction = project.abstract || project.description;
       <h1>{project.shortTitle || project.title}</h1>
       {project.shortTitle && project.shortTitle !== project.title && <p class="original-title">{project.title}</p>}
       {introduction && <p class="description">{introduction}</p>}
-      {project.draft && <p class="draft-notice"><strong>예시 초안</strong> 세부 설명에는 이력서로 확인한 내용 외에 가상의 사례와 구현 예시가 포함되어 있습니다.</p>}
+      {project.draft && <p class="draft-notice"><strong>초안</strong> 로컬 미리보기에서만 표시됩니다.</p>}
       {project.cover && <ResearchFigure figure={project.cover} eager />}
       {(project.tags.length > 0 || project.repository || project.paper || project.resources?.length) && (
         <div class="detail-meta">

@@ -1,4 +1,4 @@
-import { projectNotes } from './project-notes';
+import { visionObjectWarningProject } from './vision-object-warning';
 import { documentVqaProject } from './document-vqa';
 import { koreanCultureQaProject } from './korean-culture-qa';
 import { rangerProject } from './ranger';
@@ -74,7 +74,6 @@ const leakageDirection: ProjectFigure = {
 // description: 목록과 대표 카드용 설명, abstract: 상세 페이지 도입부와 검색 결과 요약.
 // sections: 프로젝트 내용에 맞는 제목과 순서로 자유롭게 구성합니다.
 // blocks: 문단(text), 용어와 설명(definitions), 그림(figure), 표(table)를 읽는 순서대로 배치합니다.
-// 원본에 상세 내용이 없으면 project-notes.ts의 예시 초안을 적용합니다.
 const sourceProjects: Project[] = [
   {
     slug: 'llm-tutor-emotions',
@@ -193,19 +192,8 @@ const sourceProjects: Project[] = [
   textSimplificationProject,
   sceneGraphVqaProject,
   musicTranscriptionProject,
-  {
-    slug: 'vision-object-warning',
-    title: '실시간 Vision 기반 접근 물체 경고 시스템',
-    context: '2020 · 제3회 KB국민은행 소프트웨어 경진대회 · 특별상 · 팀장',
-    description: '',
-    tags: [],
-    repository: '',
-    sections: [],
-  },
+  visionObjectWarningProject,
 ];
 
-// 자료가 부족한 프로젝트의 예시 설명은 project-notes.ts에서 따로 교정합니다.
-export const projects: Project[] = sourceProjects.map((project) => ({
-  ...project,
-  ...projectNotes[project.slug],
-}));
+// 초안은 로컬 개발 서버에서만 목록과 상세 페이지에 표시합니다.
+export const projects = sourceProjects.filter((project) => import.meta.env.DEV || !project.draft);
