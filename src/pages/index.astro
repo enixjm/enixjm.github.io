@@ -3,8 +3,18 @@ import Layout from '../layouts/Layout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import FeaturedProject from '../components/FeaturedProject.astro';
 import { profile, projects } from '../data/portfolio';
-const featured = projects.filter((project) => project.featured).sort((a, b) => a.featured! - b.featured!);
+import Icon from '../components/Icon.astro';
+const featured = projects.filter((project) => project.featured).sort((a, b) => a.featured!.order - b.featured!.order);
 const otherProjects = projects.filter((project) => !project.featured);
+const researchCode = projects.flatMap(({ featured: info, repository, shortTitle, title }) => {
+  if (!info || !repository) return [];
+  return [{
+    venue: info.code?.venue ?? info.venue,
+    distinction: info.authorship ?? info.award,
+    topic: info.code?.topic ?? shortTitle ?? title,
+    href: repository,
+  }];
+});
 ---
 <Layout title={`${profile.name} — AI · NLP 연구와 프로젝트`} description={`${profile.field} · ${profile.affiliation} | ${profile.researchAreas.join(' · ')}`}>
   <div class="page home-page">
@@ -35,17 +45,48 @@ const otherProjects = projects.filter((project) => !project.featured);
         <div class="section-heading"><h2 id="about-title">소개</h2></div>
         <div class="about-grid">
           <div>
-            <p class="about-intro">모델 학습과 평가부터<br />추론 시스템 구현까지 다룹니다.</p>
+            <h3>연구·개발 경험</h3>
             <dl class="background-list">
-              <div><dt>2025–현재</dt><dd>건국대학교 인공지능학과 석사과정<span>Natural Language Processing Lab</span></dd></div>
-              <div><dt>2021</dt><dd>SW 마에스트로 12기<span>ML 모델 개발 · 모바일 추론 · 백엔드</span></dd></div>
+              <div>
+                <dt>2025–현재</dt>
+                <dd>건국대학교 자연어처리 연구실 (KUNLP)
+                  <span>GRPO 기반 다단계 검색 정책 학습</span>
+                  <span>문서 그래프 기반 멀티모달 질의응답</span>
+                </dd>
+              </div>
+              <div>
+                <dt>2021</dt>
+                <dd>SW 마에스트로 12기
+                  <span>피아노 연습 앱 <a href="/projects/music-transcription/">Cantabile</a> iOS 출시</span>
+                  <span>온디바이스 모델 경량화 · 서버리스 백엔드 구축</span>
+                </dd>
+              </div>
+            </dl>
+            <h3 class="code-heading">공개 연구 코드</h3>
+            <dl class="background-list">
+              {researchCode.map(({ venue, distinction, topic, href }) => (
+                <div>
+                  <dt>{venue}{distinction && <span>{distinction}</span>}</dt>
+                  <dd>
+                    {topic}
+                    <span>
+                      <a class="code-link" href={href}>
+                        <Icon name="github" />{href.replace('https://github.com/', '')}
+                      </a>
+                    </span>
+                  </dd>
+                </div>
+              ))}
             </dl>
           </div>
-          <div class="selected-awards"><h3>주요 수상</h3><ul>
+          <div class="selected-awards" id="awards"><h3>수상</h3><ul>
             <li><span>2026</span><p>HCLT 최우수논문상</p></li>
-            <li><span>2025</span><p>국립국어원 AI 말평 경진대회 대상<small>문화체육관광부 장관상 · 팀 KUNLP</small></p></li>
+            <li><span>2026</span><p>KU명예대상<small>학교법인 건국대학교 · 팀 KUNLP</small></p></li>
+            <li><span>2025</span><p>국립국어원 AI 말평 경진대회 대상 · KT 특별상<small>문화체육관광부 장관상 · 팀 KUNLP</small></p></li>
             <li><span>2025</span><p>KCC 우수논문상</p></li>
             <li><span>2020</span><p>제3회 KB국민은행 소프트웨어 경진대회 특별상</p></li>
+            <li><span>2019</span><p>제30회 전국 ICT창의성대회<small>웹프로그래밍 부문 금상 · 컴퓨터공학 전문가 부문 장려상</small></p></li>
+            <li><span>2019</span><p>제25회 서울시 IT창의성대회 장려상<small>프로그래밍 전문가(알고리즘) 부문</small></p></li>
           </ul></div>
         </div>
       </section>

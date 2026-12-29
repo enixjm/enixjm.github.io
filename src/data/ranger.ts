@@ -18,7 +18,7 @@ export const rangerProject: Project = {
   shortTitle: 'RANGER: 검색을 언제 멈출지 학습한 LLM 에이전트',
   title: 'RANGER: Data-Efficient Reinforcement Learning for Multi-hop Retrieval Agents',
   context: 'EACL 2027 Industry Track 게재 승인',
-  featured: 4,
+  featured: { order: 3, venue: 'EACL 2027 Industry Track', status: '게재 승인' },
   draft: false,
   thumbnail: framework,
   cover: framework,

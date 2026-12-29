@@ -4,7 +4,7 @@ import type { Project } from './portfolio';
 // 제품 정보는 제공된 App Store 1.0.8 화면, 온디바이스 전사 및 배포 이력은 이력서 기준.
 export const musicTranscriptionProject: Project = {
   slug: 'music-transcription',
-  shortTitle: 'Cantabile 피아노 연습 앱',
+  shortTitle: '악보 인식과 온디바이스 피아노 전사',
   title: '피아노 콘텐츠 자동 생성을 위한 이미지 악보의 MusicXML 변환에 관한 연구',
   context: '2021.06–2021.12 · SW 마에스트로 12기',
   description: '악보 이미지의 MusicXML 변환과 온디바이스 피아노 전사. 난이도별 악보와 연주 피드백을 제공하는 iOS 앱 출시.',

@@ -8,3 +8,4 @@ dist/
 !.env.example
 *.log
 public/projects/ranger/*.pdf
+/src/data/resume.ts

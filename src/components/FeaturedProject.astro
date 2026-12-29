@@ -1,25 +1,35 @@
 ---
 import type { Project } from '../data/portfolio';
 import CompetitionAward from './CompetitionAward.astro';
+import Icon from './Icon.astro';
 interface Props { project: Project; lead?: boolean; }
 const { project, lead = false } = Astro.props;
+const { featured } = project;
+const title = featured?.title || project.shortTitle || project.title;
+const href = `/projects/${project.slug}/`;
 ---
 <article class:list={['featured-project', { 'featured-lead': lead }]} id={project.slug}>
+  {featured && (
+    <p class="featured-context">
+      <strong>{featured.venue}</strong>
+      {featured.authorship && <span class="featured-author">{featured.authorship}</span>}
+      {featured.award && <span class="featured-award"><Icon name="trophy" />{featured.award}</span>}
+      {featured.status && <span class="featured-status">{featured.status}</span>}
+    </p>
+  )}
   <div class="featured-media">
-    <a class="featured-image" href={`/projects/${project.slug}/`} aria-label={`${project.shortTitle || project.title} 상세 보기`}>
+    <a class="featured-image" href={href} aria-label={`${project.shortTitle || project.title} 상세 보기`}>
       {project.slug === 'korean-culture-qa' ? (
         <CompetitionAward />
       ) : project.thumbnail && (
         <img class="project-thumbnail" src={project.thumbnail.src} alt={project.thumbnail.alt} width={project.thumbnail.width} height={project.thumbnail.height} loading="lazy" decoding="async" />
       )}
     </a>
-    {project.slug === 'llm-tutor-emotions' && <p class="visual-source">정답 누설 방향 추출 과정 · 논문 Figure 2</p>}
-    {project.slug === 'korean-culture-qa' && <p class="visual-source">국립국어원 공식 수상 결과 · 팀 KUNLP</p>}
+    {featured?.caption && <p class="visual-source">{featured.caption}</p>}
   </div>
   <div class="featured-copy">
-    <p class="featured-context">{project.context}</p>
-    <h3><a href={`/projects/${project.slug}/`}>{project.shortTitle || project.title}</a></h3>
+    <h3><a href={href}>{title}</a></h3>
     <p class="description">{project.description}</p>
-    <div class="featured-links"><a href={`/projects/${project.slug}/`}>자세히 보기</a>{project.draft && <span class="draft-label">예시 초안</span>}</div>
+    <div class="featured-links"><a href={href}>자세히 보기</a>{project.draft && <span class="draft-label">예시 초안</span>}</div>
   </div>
 </article>

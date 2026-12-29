@@ -41,7 +41,16 @@ export interface Project {
   thumbnail?: ProjectFigure;
   cover?: ProjectFigure;
   shortTitle?: string;
-  featured?: number;
+  featured?: {
+    order: number;
+    venue: string;
+    authorship?: '공1저자' | '1저자';
+    award?: string;
+    status?: string;
+    title?: string;
+    caption?: string;
+    code?: { venue: string; topic: string };
+  };
   abstract?: string;
   draft?: boolean;
   sections: {
@@ -78,12 +87,17 @@ const sourceProjects: Project[] = [
   {
     slug: 'llm-tutor-emotions',
     shortTitle: '학생 감정에 따른 LLM 튜터의 정답 누설 분석',
-    featured: 1,
+    featured: {
+      order: 1,
+      venue: 'EACL 2027 Main',
+      authorship: '공1저자',
+      caption: '정답 누설 방향 추출 과정 · 논문 Figure 2',
+    },
     thumbnail: leakageDirection,
     cover: leakageDirection,
     abstract: '수학 문제 풀이 대화에서 학생 모델이 분노·혐오·슬픔을 표현한 경우, LLM 튜터가 정답을 먼저 제시하는 비율이 높았다. 정답을 누설한 응답에 공통으로 나타나는 내부 표현을 찾아 세 튜터의 활성값을 조절한 결과, 여섯 가지 감정 조건 모두에서 정답 누설률이 감소하였다.',
     title: 'Student Emotional States Shift the Pedagogical Behavior of LLM Tutors',
-    context: 'EACL 2027 Main Conference · 공동 1저자',
+    context: 'EACL 2027 Main Conference · 공1저자',
     description: '여섯 가지 감정 조건에서 LLM 튜터 3종의 응답 비교. 내부 활성값 조절로 TutorRL의 정답 누설률 평균 5.56%p 감소.',
     tags: ['LLM Evaluation', 'Mechanistic Interpretability', 'Activation Intervention'],
     repository: 'https://github.com/KUNLP/Emotion-Tutor-Pedagogy',

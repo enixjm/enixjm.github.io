@@ -21,18 +21,17 @@ pnpm preview  # 빌드 결과 확인
 
 ## 내 정보로 수정하기
 
-첫 화면은 직무·소속과 연구 분야, 대표 연구·프로젝트 4개, 나머지 프로젝트, 학력·경력 및 주요 수상 요약으로 구성했습니다. 대표 작업은 LLM 튜터 연구, 국립국어원 AI 말평 경진대회 대상, H2DG, RANGER 순서이며 데스크톱에서 2×2로 배치됩니다.
+첫 화면에는 프로필, 대표 연구·프로젝트 4개, 그 외 프로젝트와 소개가 있습니다. 데스크톱에서 대표 연구 첫 줄에는 LLM 튜터 연구와 국립국어원 AI 말평을, 둘째 줄에는 RANGER와 H2DG를 배치합니다.
 
 - `src/data/portfolio.ts`: 프로필, 원본 프로젝트 제목·발표 정보, LLM 튜터 연구의 검증된 본문.
 - `src/data/document-vqa.ts`: H2DG의 HCLT 2026 논문 기반 설명, 그림, 실험 결과와 코드·논문 링크.
 - `src/data/text-simplification.ts`에 HCLT-KACL 2025 논문집 19–24쪽의 GRPO 학습 과정과 문장 비교, 평가 결과를 정리했습니다. 그림 1은 `public/projects/grpo-text-simplification/`에, 논문 원문은 학회 공식 논문집 링크로 제공합니다.
-- `src/data/korean-culture-qa.ts`: AI 말평 대회의 기술서·최종 발표 기반 설명, 원본 성능 그래프, 리더보드 결과와 모델 링크.
+- `src/data/korean-culture-qa.ts`에 AI 말평 대회의 기술서와 최종 발표를 바탕으로 실험 결과, 성능 그래프, 리더보드 순위, [코드](https://github.com/enixjm/AI_Mal-Pyeong)와 모델 링크를 정리했습니다.
 - `src/data/ranger.ts`: RANGER 논문 기반 학습·시스템 설명, 원본 구조도와 성능·비용 비교.
 - `src/data/scene-graph-vqa.ts`에 KCC 2025 논문집 593–595쪽의 질문별 서브그래프 구성 방법과 GQA 평가 결과를 정리했습니다. 그림 1은 원문에서 추출하고 표 1은 질문 유형별로 행과 열을 바꿔 표시했습니다. 논문은 DBpia로 연결합니다.
 - `src/data/music-transcription.ts`에 Cantabile의 악보 인식과 연주 피드백을 정리했습니다. 2021년 한국지능정보시스템학회 추계 발표자료의 그림과 사례별 인식 건수, App Store 1.0.8 등록 화면을 사용했습니다.
 - `src/data/vision-object-warning.ts`는 접근 물체 경고 시스템의 제목과 대회·수상·팀장 이력을 담습니다. `sections`가 비어 있으면 목록에만 표시하며 기존 상세 주소는 전체 목록의 해당 항목으로 연결됩니다.
-- `src/data/resume.ts`: 원본 이력서에서 정리한 전체 정보의 보관용 데이터.
-- `src/pages/index.astro`: 대표 연구와 소개의 배치, 간략한 경력·수상 내역.
+- `src/pages/index.astro`에서 대표 연구를 배치하고 소개에 연구·개발 경험, 공개 연구 코드와 수상 이력을 표시합니다.
 - `src/components/SiteHeader.astro`: 이름, 직무·소속, 연구 분야와 연락처.
 - `src/components/FeaturedProject.astro`: 대표 연구의 그림·제목·설명 배치.
 - `src/components/CompetitionAward.astro`: AI 말평 대상·장관상·가 유형 1위를 표시하는 메인 수상 카드. 상세 페이지의 원본 성능 그래프는 유지합니다.
@@ -44,7 +43,9 @@ pnpm preview  # 빌드 결과 확인
 
 `draft: true`로 표시한 프로젝트는 `pnpm dev`에서만 보입니다. 공개용 빌드는 해당 프로젝트를 목록, 상세 페이지, 사이트맵에서 제외합니다. 공개할 때는 `draft`를 지우거나 `false`로 바꾸세요. 공개 저장소에 커밋한 소스와 `public/`의 파일은 이 설정과 관계없이 외부에서 열람할 수 있습니다.
 
-`shortTitle`은 화면에서 읽기 쉬운 짧은 제목입니다. 원래 논문 제목인 `title`도 전체 목록과 상세 화면에 유지됩니다. `featured` 숫자가 있는 프로젝트가 메인에 표시되며 숫자 순서로 배치됩니다. `thumbnail`은 대표 연구 목록의 그림, `cover`는 상세 첫 그림입니다. `paper`에는 공개 논문 페이지 주소 또는 공개를 승인한 PDF 경로를 넣습니다. 사용자 확인에 따라 H2DG 논문과 대회 기술서는 PDF로 제공하며, RANGER 원고 PDF는 저장소와 배포 파일에 포함하지 않습니다.
+`shortTitle`은 화면에서 읽기 쉬운 짧은 제목입니다. 원래 논문 제목인 `title`도 전체 목록과 상세 화면에 유지됩니다. 대표 연구는 `featured.order` 순서로 배치합니다. `repository`에 GitHub 주소를 입력하면 상세 페이지에 링크가 생깁니다. 대표 연구라면 소개의 공개 연구 코드에도 같은 링크가 표시됩니다.
+
+`thumbnail`은 대표 연구 목록의 그림, `cover`는 상세 첫 그림입니다. `paper`에는 공개 논문 페이지 주소 또는 공개를 승인한 PDF 경로를 넣습니다. 사용자 확인에 따라 H2DG 논문과 대회 기술서는 PDF로 제공하며, RANGER 원고 PDF는 저장소와 배포 파일에 포함하지 않습니다.
 
 대표 카드와 목록의 소개 문구는 `description`, 상세 페이지 도입부는 `abstract`에서 따로 수정합니다. `abstract`를 생략하면 상세 페이지에도 `description`을 표시합니다.
 
