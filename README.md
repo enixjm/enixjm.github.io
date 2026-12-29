@@ -29,7 +29,6 @@ pnpm preview  # 빌드 결과 확인
 - `src/data/korean-culture-qa.ts`: AI 말평 대회의 기술서·최종 발표 기반 설명, 원본 성능 그래프, 리더보드 결과와 모델 링크.
 - `src/data/ranger.ts`: RANGER 논문 기반 학습·시스템 설명, 원본 구조도와 성능·비용 비교.
 - `src/data/scene-graph-vqa.ts`에 KCC 2025 논문집 593–595쪽의 질문별 서브그래프 구성 방법과 GQA 평가 결과를 정리했습니다. 그림 1은 원문에서 추출하고 표 1은 질문 유형별로 행과 열을 바꿔 표시했습니다. 논문은 DBpia로 연결합니다.
-- `src/data/text-augmentation.ts`에 한국통신학회 2024년 하계 발표 논문의 뉴스 분류 F1과 요약 평가 지표를 정리했습니다. `unit-score` 표의 두 번째 열에 0~1 범위의 값을 입력하면 막대 길이가 자동으로 조정됩니다.
 - `src/data/music-transcription.ts`에 Cantabile의 악보 인식과 연주 피드백을 정리했습니다. 2021년 한국지능정보시스템학회 추계 발표자료의 그림과 사례별 인식 건수, App Store 1.0.8 등록 화면을 사용했습니다.
 - `src/data/project-notes.ts`는 접근 물체 경고 시스템의 **예시 초안**입니다. 자료로 확인되지 않은 설명이 포함됩니다.
 - `src/data/resume.ts`: 원본 이력서에서 정리한 전체 정보의 보관용 데이터.

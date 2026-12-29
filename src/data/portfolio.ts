@@ -4,7 +4,6 @@ import { koreanCultureQaProject } from './korean-culture-qa';
 import { rangerProject } from './ranger';
 import { textSimplificationProject } from './text-simplification';
 import { sceneGraphVqaProject } from './scene-graph-vqa';
-import { textAugmentationProject } from './text-augmentation';
 import { musicTranscriptionProject } from './music-transcription';
 
 export interface ProjectFigure {
@@ -21,7 +20,7 @@ export interface ProjectTable {
   rows: string[][];
   note: string;
   highlightedRows?: number[];
-  variant?: 'leaderboard' | 'comparison' | 'unit-score';
+  variant?: 'leaderboard' | 'comparison';
 }
 
 export type ProjectBlock =
@@ -193,7 +192,6 @@ const sourceProjects: Project[] = [
   koreanCultureQaProject,
   textSimplificationProject,
   sceneGraphVqaProject,
-  textAugmentationProject,
   musicTranscriptionProject,
   {
     slug: 'vision-object-warning',
