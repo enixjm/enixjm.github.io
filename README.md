@@ -44,7 +44,9 @@ pnpm preview  # 빌드 결과 확인
 
 `shortTitle`은 화면에서 읽기 쉬운 짧은 제목입니다. 원래 논문 제목인 `title`도 전체 목록과 상세 화면에 유지됩니다. `featured` 숫자가 있는 프로젝트가 메인에 표시되며 숫자 순서로 배치됩니다. `thumbnail`은 대표 연구 목록의 그림, `cover`는 상세 첫 그림입니다. `paper`에는 공개 논문 페이지 주소 또는 공개를 승인한 PDF 경로를 넣습니다. 사용자 확인에 따라 H2DG 논문과 대회 기술서는 PDF로 제공하며, RANGER 원고 PDF는 저장소와 배포 파일에 포함하지 않습니다.
 
-상세 본문은 `sections` 배열에 주제에 맞는 제목과 순서로 작성합니다. 각 섹션의 `blocks`에는 문단(`text`), 그림(`figure`), 표(`table`)를 넣을 수 있습니다. `slug`는 공개한 주소를 유지하려면 변경하지 마세요.
+대표 카드와 목록의 소개 문구는 `description`, 상세 페이지 도입부는 `abstract`에서 따로 수정합니다. `abstract`를 생략하면 상세 페이지에도 `description`을 표시합니다.
+
+상세 본문은 `sections` 배열에 주제에 맞는 제목과 순서로 작성합니다. 각 섹션의 `blocks`에는 문단(`text`), 용어와 설명(`definitions`의 `items`에 `{ term, detail }`을 추가), 그림(`figure`), 표(`table`)를 넣을 수 있습니다. `slug`는 공개한 주소를 유지하려면 변경하지 마세요.
 
 논문 외 자료는 `resources`에 `{ label, href }` 형식으로 추가합니다. 각 섹션의 `sources`에는 본문과 표를 뒷받침하는 출처 링크를 같은 형식으로 넣습니다. 표의 `highlightedRows`는 강조할 행의 0부터 시작하는 번호입니다.
 
